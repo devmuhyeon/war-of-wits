@@ -28,7 +28,7 @@ python -m http.server 8000
 | image/background/ | 배경 이미지 추가용 (현재 Canvas 렌더링) |
 | font/ | Pretendard Variable 및 SIL OFL 1.1 라이선스 |
 | vendor/jquery/ | jQuery 라이브러리 |
-| design/ | 항목별 Markdown 기획서 (00~81, 기존 버전 변경 이력 포함) |
+| design/ | 항목별 Markdown 기획서 (00~82, 기존 버전 변경 이력 포함) |
 
 ## v0.83
 
