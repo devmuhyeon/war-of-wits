@@ -57,3 +57,5 @@
 .stage_rules h3{font-size:14px;margin:4px 0;color:#ffe0a0}
 .stage_rules p{font-size:13px;margin:0}
 @media(max-width:340px){.chapter_picker>button{padding-inline:4px;font-size:11px}}
+
+.stage_node .stage_unlock{color:#fff0bf;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
