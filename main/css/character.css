@@ -1,0 +1,47 @@
+/* B3 portrait illustrations use smooth scaling; A1 battle sprites remain pixel-art. */
+#body .b3-art{image-rendering:auto;object-fit:contain}
+#body .inspect img.b3-art{width:min(270px,100%);height:auto;aspect-ratio:1}
+#body .codex .b3-art{aspect-ratio:1}
+
+/* Mobile-first hero detail: portrait, attributes and visible skill cards. */
+#body .hero_detail{display:grid;gap:8px;min-width:0}
+#body .hero_heroart{position:relative;overflow:hidden;border:1px solid var(--fac,#b39a68);border-radius:8px;background:radial-gradient(ellipse at 50% 40%,#304c57,#142638 72%);text-align:center;min-height:160px}
+#body .hero_heroart .figure{display:block;width:min(100%,280px);height:184px;object-fit:contain;object-position:center bottom;margin:auto}
+#body .hero_role{margin:0;padding:6px 10px;background:#102333;color:#e9f0ed;font-weight:700;font-size:13px;border-top:1px solid #786c53}
+#body .hero_stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border:1px solid #8c7752;border-radius:7px;overflow:hidden;background:#14283a}
+#body .hero_stats>div{aspect-ratio:auto;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:3px;min-height:32px;padding:5px 8px;border-bottom:1px solid #3c4e57;border-right:1px solid #3c4e57}
+#body .hero_stats>div:nth-child(3n){border-right:0}
+#body .hero_stats>div:nth-last-child(-n+3){border-bottom:0}
+#body .hero_stats dt{color:#c7d9e4;font-size:12px}
+#body .hero_stats dd{margin:0;font-weight:800;color:#fff2cd;font-size:15px}
+#body .hero_minor{margin:0;font-size:12px;color:#c7d9e4;text-align:center}
+#body .skill_title{margin:0;color:#f5d99a;font-size:15px;display:flex;align-items:center;justify-content:space-between;padding:2px 1px}
+#body .skill_title small{color:#cbd9dc;font-size:12px}
+#body .skill_list{display:grid;gap:6px;list-style:none;margin:0;padding:0}
+#body .skill_card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:9px;align-items:start;background:#172c3f;border:1px solid #9b8358;border-radius:7px;padding:7px;min-width:0}
+#body .skill_icon{display:block;object-fit:cover;border:1px solid #bd9b58;border-radius:5px;background:#1a2938}
+#body .skill_content{min-width:0}
+#body .skill_head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#body .skill_head strong{font-size:14px;color:#ffe0a0;line-height:1.3}
+#body .skill_slot{margin-right:5px;font-weight:600;color:#d0e5e6;font-size:12px}
+#body .skill_cd{font-size:12px;color:#ffdf96;font-weight:700;white-space:nowrap}
+#body .skill_meta{display:flex;gap:8px;justify-content:space-between;font-size:11px;color:#c3d4dc;margin-top:3px}
+#body .skill_content p{margin:3px 0 0;color:#f2f4f3;font-size:12px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+#body .skill_locked{border-color:#687782;background:#172936}
+#body .skill_locked .skill_icon{filter:saturate(.4);opacity:.8}
+#body .skill_locked .skill_meta span:last-child{color:#ffdc98}
+#body button.hero_back{margin:2px 0 0;background:#20394b;border-color:#c0a06a;color:#ffedbd}
+@media(max-width:350px){#body .hero_stats>div{padding:4px 5px}#body .skill_card{grid-template-columns:40px minmax(0,1fr);gap:6px;padding:6px}#body .skill_icon{width:40px;height:40px}}
+
+/* Full-height detail panel: keep all four skill cards in view on normal phones. */
+dialog.hero_panel{max-height:calc(100dvh - 20px);width:min(96%,460px)}
+dialog.hero_panel #body{padding:10px}
+dialog.hero_panel .head{padding:3px 10px}
+#body .hero_detail{gap:6px}
+#body .hero_heroart .figure{height:166px}
+#body .hero_stats>div{min-height:29px}
+#body .skill_list{gap:5px}
+#body .skill_card{padding:6px}
+#body .hero_back{min-height:40px}
+@media(max-height:700px){#body .hero_heroart .figure{height:138px}}
+

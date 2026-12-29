@@ -4,23 +4,34 @@
 
 ## 실행
 
-루트의 `index.html`을 웹 브라우저에서 실행하거나 로컬 정적 서버로 실행합니다.
-
 ```sh
 python -m http.server 8000
 ```
 
-## 구성
+브라우저로 http://localhost:8000/ 에 접속합니다.
 
-- `index.html`: 게임 화면
-- `play.js`: 전투, 로비 및 UI
-- `progression.js`: 등급, 스토리, 소환, 조합
-- `data.js`: 병종·장수·스킬
-- `art.js`, `artplus.js`, `assetdata.js`: 그래픽 렌더링과 에셋 매핑
-- `assets/`: 장수·병종·스킬 이미지
-- `fonts/`: Pretendard Variable 및 SIL OFL 1.1 라이선스
-- `style.css`, `jquery.min.js`: UI 스타일 및 jQuery
+## 프로젝트 구조
+
+| 경로 | 역할 |
+| --- | --- |
+| index.html | 게임 진입점, 화면 마크업 |
+| main/js/ | 전투·UI 제어 및 Canvas 그래픽 렌더링 |
+| main/css/ | 공통, 전투, 장수 상세 스타일 |
+| story/js/ | 세력별 캠페인 스토리 및 스테이지 데이터 |
+| story/css/ | 로비·캠페인 스타일 |
+| system/js/ | 성장·등급·소환·조합·로컬 저장 |
+| data/ | 병종·장수·DB 통합 및 이미지 경로 데이터 |
+| image/character/portraits/ | 장수 초상화 |
+| image/character/sprites/ | 장수 전투 스프라이트 |
+| image/unit/ | 일반 병종 이미지 |
+| image/skill/ | 스킬 아이콘 |
+| image/background/ | 배경 이미지 추가용 (현재 Canvas 렌더링) |
+| font/ | Pretendard Variable 및 SIL OFL 1.1 라이선스 |
+| vendor/jquery/ | jQuery 라이브러리 |
+| design/ | 항목별 Markdown 기획서 (00~81, 기존 버전 변경 이력 포함) |
 
 ## v0.83
 
 4세력 스토리, 엔트, 장수 뽑기, 도감, 불후 조합, 튜토리얼, 전장 풍향 및 계절, 최소 사거리 등을 구현한 테스트 버전입니다. 계정·실시간 PvP·랭킹전 서버는 미연동이며 플레이 기록은 브라우저에 저장됩니다.
+
+기획서는 [목차](design/00_기획서_목차.md)를 참고하세요. 역사적 설계 이력도 포함되어 있으므로 충돌하는 규칙은 최신 확정 문서를 우선합니다.
