@@ -11,7 +11,7 @@ const extra={'노식':['군','전략 지휘','전풍'],'서서':['촉','책략 �
 for(const [n,[a,role,ref]] of Object.entries(extra)){const h=DB.H[ref];DB.H[n]={...h,n,a,role,sk:h.sk.map(k=>({...k})),draft:true};}
 const rank={};for(const [fac,map] of Object.entries(roster))for(const [code,names] of Object.entries(map))for(const n of names.split(' ')){if(!DB.H[n])throw Error(n);rank[n]=codes.indexOf(code);DB.H[n].grade=rank[n];}
 const season=['봄','여름','가을','겨울'],direction=['북','북동','동','남동','남','남서','서','북서'];
-const stageLists=STORY.createStages(roster,codes,rank,season);
+const stageLists=STORY.createStages(roster,codes,rank,season,DB.H);
 const exNames=Object.values(roster).flatMap(r=>r.S.split(' '));
 const recipes={};
 for(const n of exNames){const h=DB.H[n],r=roster[h.a],s=r.S.split(' ').filter(x=>x!==n),a=r.A.split(' '),b=r.B.split(' '),c=r.C.split(' '),d=r.D.split(' '),i=r.S.split(' ').indexOf(n);recipes[n]=[[n],[s[i%s.length]],[s[(i+2)%s.length]],[b[i%b.length]],[a[i%a.length]],[a[(i+1)%a.length]],[d[i%d.length]],[...c]];}

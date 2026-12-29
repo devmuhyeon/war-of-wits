@@ -11,10 +11,15 @@ const events={
  '악진':'선봉의 영지','조비':'군율의 검증','우금':'정렬된 창벽','방덕':'백마의 결투','순유':'군량의 회랑','서황':'정예의 행군','조인':'요새 방어','정욱':'수비의 계책','하후연':'먼 길의 기병','장합':'변형되는 전열','전위':'호위의 벽','순욱':'왕도의 책상','조조':'중원의 군령','사마의':'인내의 포석','곽가':'선견의 밤','장료':'합비의 길','하후돈':'불굴의 진격','가후':'계략의 교차','허저':'철벽의 호위','문앙':'질풍의 돌파',
  '대교':'강가의 구호','소교':'연합의 서신','한당':'강변 수비','정보':'노장의 명령','제갈근':'사절의 교섭','주태':'호위의 맹세','능통':'전열의 재정비','장소':'강동의 창고','손책':'소패왕의 진격','태사자':'두 장수의 결투','황개':'불길의 준비','서성':'강안의 방벽','손견':'강동의 맹호','손권':'장강의 군령','주유':'대도독의 전계','육손':'불꽃의 전선','감녕':'야간 기습','노숙':'연합의 보급','여몽':'백의의 행군','육항':'강동의 마지막 관문',
  '유표':'형주의 통행증','여령기':'기마의 맹세','화웅':'관문의 선봉','문추':'하북의 돌격','축융':'남중의 부름','고순':'함진의 방벽','원술':'옥새의 군진','저수':'하북의 계책','노식':'스승의 훈련','마등':'서량의 맹약','안량':'창 끝의 대결','전풍':'충언의 시험','초선':'군웅의 교란','화타':'전장의 의술','장각':'황천의 깃발','동탁':'서량의 위압','여포':'비장의 결전','원소':'하북의 대군','공손찬':'백마의 전선','맹획':'남중의 결집','엄백호':'산채의 왕'};
-function createStages(roster,codes,rank,season){
+function createStages(roster,codes,rank,season,heroes){
 const stageLists={};
-for(const f of Object.keys(roster)){const names=codes.slice(0,5).flatMap(c=>roster[f][c].split(' '));stageLists[f]=names.map((n,i)=>{const ch=Math.min(3,Math.floor(i/names.length*4));return {id:f+'-'+i,n,f,season:season[ch],chapter:chapters[f][ch],title:events[n],text:plot[f][ch]+' 이번 임무는 '+events[n]+'이다. '+n+'의 군단과 결전을 치러 뜻을 증명하면 그를 동료로 맞이할 수 있다.',reward:rank[n]===4?180:100}});}
+for(const f of Object.keys(roster)){const names=codes.slice(0,5).flatMap(c=>roster[f][c].split(' '));stageLists[f]=names.map((n,i)=>{const ch=Math.min(3,Math.floor(i/names.length*4));const first=Math.ceil(ch*names.length/4),role=heroes[n].role;
+const support=i===0?'투석병':/기병|돌격|기동|추격|쇄도/.test(role)?'척후병':/진법|술법|책략|장판|화공|화염|독|교란/.test(role)&&heroes[n].m>heroes[n].p?'서생':'투석병';
+return {id:f+'-'+i,n,f,chapterIndex:ch,number:i-first+1,season:season[ch],chapter:chapters[f][ch],title:events[n],text:plot[f][ch]+' 이번 임무는 '+events[n]+'이다. '+n+'의 군단과 결전을 치러 뜻을 증명하면 그를 동료로 맞이할 수 있다.',reward:rank[n]===4?180:100,enemyUnits:['징집병',support,'농민']}});}
 return stageLists;
 }
-return {createStages};
+function isUnlocked(list,index,cleared){return index>=0&&index<list.length&&(index===0||!!cleared[list[index-1].id]||!!cleared[list[index].id]);}
+function currentChapter(list,cleared){const next=list.find(st=>!cleared[st.id]);return (next||list[list.length-1]).chapterIndex;}
+function stageCode(st){return (st.chapterIndex+1)+'-'+st.number;}
+return {createStages,isUnlocked,currentChapter,stageCode};
 })();
