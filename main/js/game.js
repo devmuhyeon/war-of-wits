@@ -437,7 +437,7 @@ const lb=(cmd,content,cls='',attrs='')=>'<button type="button" data-lobby="'+cmd
 function lobbyPage(tab=lobbyTab){
  lobbyTab=tab;
  let html='<div class="lobby_header"><div><small>삼국지 ::</small><h1>군략쟁패</h1></div><div class="wallet"><small>소환석</small><strong>'+LP.gems+'</strong></div></div>';
- const tabs=[['story','스토리'],['pvp','PvP'],['rank','랭킹전'],['entry','엔트'],['draw','장수뽑기'],['codex','도감'],['craft','불후 조합']];
+ const tabs=[['story','스토리'],['pvp','PvP'],['rank','랭킹전'],['entry','엔트리'],['draw','장수뽑기'],['codex','도감'],['craft','불후 조합']];
  html+='<div class="lobby_content">';
  const factionTabs=()=>'<div class="lobby_factions">'+['촉','위','오','군'].map(f=>lb('fac '+f,f,'',factionAttr(f)+' aria-pressed="'+(campaignFaction===f)+'"')).join('')+'</div>';
  if(tab==='story'){
@@ -446,7 +446,7 @@ function lobbyPage(tab=lobbyTab){
  for(const [i,st] of list.entries()){let unlocked=i===0||LP.cleared[list[i-1].id],done=LP.cleared[st.id];html+='<li>'+lb('stage '+i,'<span class="stage_no">'+String(i+1).padStart(2,'0')+'</span>'+Art.icon(st.n,60)+'<span class="stage_name"><small>'+st.chapter+' · '+st.season+'</small><strong>'+st.title+'</strong><span>'+st.n+' · '+PROG.grades[PROG.rank[st.n]]+' 명함</span></span><span class="stage_state">'+(done?'완료':unlocked?'도전':'잠김')+'</span>','stage_card',unlocked?'':'disabled')+'</li>'}
  html+='</ol>';
  }else if(tab==='entry'||tab==='codex'){
- html+='<h2>'+(tab==='entry'?'엔트 · 장수 편성':'장수 도감')+'</h2><p>'+(tab==='entry'?'선택 '+LP.deck.length+'/8 · 보유 장수만 편성 가능':'전체 '+heroes.length+'명 · 불후 '+PROG.exNames.length+'명')+'</p>'+factionTabs()+'<div class="lobby_heroes">';
+ html+='<h2>'+(tab==='entry'?'엔트리 · 장수 편성':'장수 도감')+'</h2><p>'+(tab==='entry'?'선택 '+LP.deck.length+'/8 · 보유 장수만 편성 가능':'전체 '+heroes.length+'명 · 불후 '+PROG.exNames.length+'명')+'</p>'+factionTabs()+'<div class="lobby_heroes">';
  for(const h of heroes.filter(x=>x.a===campaignFaction)){const have=LP.cards[h.n]||0,ex=LP.ex[h.n],selected=LP.deck.includes(h.n);html+='<article class="lobby_hero" '+factionAttr(h.a)+'>'+lb('detail '+h.n,Art.icon(h.n,96)+'<strong>'+h.n+'</strong><small>'+PROG.grades[h.grade]+' '+PROG.codes[h.grade]+' · '+Math.min(5,have)+'성'+(ex?' · EX 보유':'')+'</small>','portrait_btn')+(tab==='entry'?lb('entry '+h.n,selected?'편성 해제':'편성','',('aria-pressed="'+selected+'" '+(!have&&!ex?'disabled':'')))+(ex&&have?lb('variant '+h.n,LP.variants[h.n]?'불후 사용 중':'영웅 사용 중'):''):'')+'</article>'}
  html+='</div>';
  }else if(tab==='draw'){
@@ -463,7 +463,7 @@ function openLobby(){mode='lobby';go=false;stage=null;close();$battle.hide();$lo
 function launch(st){if(!LP.deck.length&&st){lobbyPage('entry');return toastLobby('장수를 편성하세요.')}stage=st;mode=st?'story':'practice';season=st?st.season:pick(PROG.season);$lobby.hide().attr('inert','');$battle.show();terrain();resize();init();$('#action').trigger('focus')}
 function toastLobby(str){$lobby.find('.lobby_status').remove();$lobby.find('.lobby_content').prepend('<p class="lobby_status" role="status">'+esc(str)+'</p>')}
 function lobbyModal(title,body){modal(title,body,'lobby')}
-function showTutorial(i){tutorialPage=i;const steps=[['전투 준비','생산 부지에 건물을 배치하고 웨이브마다 병력이 자동 생성됩니다. 창병·기병·궁병·책사의 상성을 고려하세요.'],['장수 소환','엔트에서 보유 장수를 선택하세요. 영령각과 위패를 건설한 뒤 소환하며 중복 소환은 전장 3성까지 증가합니다.'],['거리 유지','궁병은 최대 사거리의 75% 이상, 책사는 50% 이상 거리에서 공격합니다. 적이 접근하면 후퇴하여 공격이 중단됩니다.'],['스토리와 성장','각 단계에서 상대 장수를 격파하고 본성을 함락하면 첫 승리 보상으로 명함을 얻습니다. 계절은 맵의 모습에, 풍향은 4분 30초마다 바뀌며 불후 제갈량이 방향을 바꿀 수 있습니다.']];lobbyModal('튜토리얼 '+(i+1)+' / '+steps.length,'<h3>'+steps[i][0]+'</h3><p>'+steps[i][1]+'</p>'+lb(i===steps.length-1?'tutorialDone':'tutorialNext',i===steps.length-1?'완료':'다음','primary')+lb('tutorialDone','건너뛰기'));}
+function showTutorial(i){tutorialPage=i;const steps=[['전투 준비','생산 부지에 건물을 배치하고 웨이브마다 병력이 자동 생성됩니다. 창병·기병·궁병·책사의 상성을 고려하세요.'],['장수 소환','엔트리에서 보유 장수를 선택하세요. 영령각과 위패를 건설한 뒤 소환하며 중복 소환은 전장 3성까지 증가합니다.'],['거리 유지','궁병은 최대 사거리의 75% 이상, 책사는 50% 이상 거리에서 공격합니다. 적이 접근하면 후퇴하여 공격이 중단됩니다.'],['스토리와 성장','각 단계에서 상대 장수를 격파하고 본성을 함락하면 첫 승리 보상으로 명함을 얻습니다. 계절은 맵의 모습에, 풍향은 4분 30초마다 바뀌며 불후 제갈량이 방향을 바꿀 수 있습니다.']];lobbyModal('튜토리얼 '+(i+1)+' / '+steps.length,'<h3>'+steps[i][0]+'</h3><p>'+steps[i][1]+'</p>'+lb(i===steps.length-1?'tutorialDone':'tutorialNext',i===steps.length-1?'완료':'다음','primary')+lb('tutorialDone','건너뛰기'));}
 function showRecipe(n){const req=PROG.requirements(n);let html='<div class="recipe_top">'+Art.icon(n,120)+'<div><h3>[불후] '+n+'</h3><small>EX · 고유 / 제1스킬 강화</small></div></div><ul class="recipe_list">'+req.map(x=>'<li><span>'+x.options.join(' / ')+'</span><b>'+x.cost+'성 이상 · '+(x.choice?'충족':'미충족')+'</b></li>').join('')+'</ul><h3>변경 스킬</h3>'+[3,0].map(i=>{let k=PROG.variant(n).sk[i];return '<p><strong>'+k.name+'</strong><br>'+k.msg+'</p>'}).join('')+lb('craftConfirm '+n,'재료 소비 후 조합','primary',req.some(x=>!x.choice)||LP.ex[n]?'disabled':'');lobbyModal('불후 조합',html)}
 $(document).on('click','[data-lobby]',function(){const [cmd,arg]=$(this).data('lobby').split(' ');switch(cmd){
 case 'tab':lobbyPage(arg);$lobby.find('[data-lobby="tab '+arg+'"]').trigger('focus');break;
