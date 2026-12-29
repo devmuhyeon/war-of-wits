@@ -2,7 +2,7 @@ $(function(){
 'use strict';
 const {U,H,F}=DB,units=Object.values(U),heroes=Object.values(H),$field=$('#field'),screen=$('#screen')[0],mini=$('#mini')[0],dlg=$('dialog')[0],land=document.createElement('canvas'),W=384,L=2400,mid=1200,scale=19,base=[1990,410],gate=[1610,790],blue='#48d3ff',red='#ff6955',colors=[blue,red],clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),pick=a=>a[Math.floor(Math.random()*a.length)],dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)/scale,all=(a,b)=>a.filter(b),fmt=x=>Math.floor(x),costs=[120,200,320],bonus=[0,4,9,16];
 let mode='lobby',stage=null,season='봄',wind=0,windNext=270,settled=false;
-const WAVE=24,LIMIT=2100,PREP=10;
+const WAVE=8,LIMIT=2100,PREP=5;
 let prepareRemaining=PREP,acc=0;
 let C,cam=0,vh,vw,zoom,follow=false,rng=733,time,gold,wave,next,unitsOn,forts,plots,enemy,go,over,speed,market,stop,slots,tickets,owner,zones,fx,deck,seq,faction='촉',panel='',lastView=0,frame=0;
 const random=()=>((rng=rng*16807%2147483647)/2147483647),R=n=>fmt(random()*n),rect=(x,y,w,h,c)=>{C.fillStyle=c;C.fillRect(fmt(x),fmt(y),Math.ceil(w),Math.ceil(h))};
@@ -93,7 +93,7 @@ function prepare(dt){
  if(prepareRemaining<=.00001){prepareRemaining=0;go=true;send();$('#speed').prop('disabled',false);toast('1차 웨이브 출격');hud()}
 }
 function send(){
- wave++;next=time+WAVE;
+ wave++;next=wave*WAVE;
  if(wave%4===0&&wave<=28){let k=[2,1,4,5,3,2,1][wave/4-1];enemy.push({...units.find(u=>u.f==k&&u.t==1)})}
  if(wave%3===0){let b=enemy.filter(x=>x&&x.t<4).sort((x,y)=>x.t-y.t)[0];if(b){let up=units.find(u=>u.f==b.f&&u.t==b.t+1&&(u.t<4||u.a=='공통'||leaders(1).some(a=>a.a==u.a)));if(up&& (up.t<4||leaders(1).length))Object.assign(b,up)}}
  if(stage&&wave===2)summon(stage.n,1);else if(wave%5===0&&leaders(1).length<4){const pool=(stage?Object.values(H).filter(h=>h.a===stage.f).map(h=>h.n):['여포','조조','장료','손책','육손','강유','축융']).filter(n=>!leaders(1).some(a=>a.n===n));if(pool.length)summon(pick(pool),1)}
@@ -168,7 +168,7 @@ function cast(a,fr,en){
  }
 }
 function step(dt){
- time+=dt;while(time>=windNext){let nextWind=R(7);if(nextWind>=wind)nextWind++;wind=nextWind;windNext+=270}if(time>=next)send();if(time>=stop)gold+=dt*income();
+ time+=dt;while(time>=windNext){let nextWind=R(7);if(nextWind>=wind)nextWind++;wind=nextWind;windNext+=270}if(time+1e-8>=next)send();if(time>=stop)gold+=dt*income();
  let teams=[army(0),army(1)],presence=[0,0];
  for(let x of unitsOn){x.guard=x.power=x.weak=x.magicWeak=0;if(x.until<=time)x.shield=0;if(Math.abs(x.y-mid)<65)presence[x.team]++;for(let q in x.buffs)if(x.buffs[q][1]>time)buff(x,q,x.buffs[q][0])}
  if(!!presence[0]!=!!presence[1])owner=presence[0]?0:1;
@@ -371,7 +371,7 @@ function hero(n){
  heroFocus=n;let h=PROG.state.ex[n]&&(PROG.state.variants[n]||!PROG.state.cards[n])&&mode==='story'?PROG.variant(n):H[n];modal(n+' · '+h.a,heroDetail(h),'hero')
 }
 function result(timeout=false){const victory=forts[2].hp<=0;timeout=timeout||(!victory&&forts[0].hp>0&&time>=LIMIT);let reward='';if(!settled){settled=true;if(mode==='story'&&stage&&victory&&PROG.complete(stage))reward='<p class="reward">첫 승리 보상 · '+stage.n+' 명함 1장 · 소환석 '+stage.reward+'</p>';}if(victory&&stage){const list=PROG.stageLists[stage.f],nextStage=list[list.indexOf(stage)+1];if(nextStage)campaignChapter=nextStage.chapterIndex;}modal(victory?'승리 · 적 본성 함락':timeout?'시간 종료 · 무승부':'패배 · 아군 본성 함락','<p>'+wave+'차 웨이브 · '+fmt(time)+'초</p>'+reward+numbers()+(victory&&stage&&PROG.stageLists[stage.f][PROG.stageLists[stage.f].indexOf(stage)+1]?button('nextStage','다음 스테이지','gold'):'')+button('lobby','로비로 돌아가기','gold')+button('reset','다시 시작'))}
-function pause(){modal('작전 회의',button('close','게임으로 돌아가기','gold')+'<p>장판파에서 적 관문을 돌파하고 본성을 파괴하세요. 장판파를 단독 점유하면 다음 점령까지 초당 3금을 얻습니다.</p><p>빈 부지를 눌러 건설하고 건물을 다시 눌러 진화하세요. 10초 준비 후 첫 웨이브가 나오며 이후 24초마다 자동 출격합니다. 병사 생존 한도는 진영별 180기입니다.</p><p>궁병 → 창병 → 기병 → 궁병 순으로 강합니다. 창병 → 책사 → 기병은 약한 우세입니다. 책사는 밀집한 적에게 범위 피해를 줍니다.</p><p>영령각을 건설한 뒤 골드로 장수를 소환하세요. 중복은 승성하며 전사 후 재소환하면 1성입니다. 위패는 소환 횟수를 추가합니다.</p><p>화면을 밀거나 미니맵과 방향키로 이동합니다. 전장은 기본 2배입니다. 오른쪽 배율 버튼으로 1·2·3배를 전환하고 병사를 눌러 주변 병종을 확인하세요. 건설·장수·병력 메뉴를 열어도 시간은 흐릅니다. 작전 회의(일시 정지)에서만 전투를 멈출 수 있습니다.</p>'+button('restart','처음부터 다시 시작')+button('lobby','로비로 나가기'),'pause')}
+function pause(){modal('작전 회의',button('close','게임으로 돌아가기','gold')+'<p>장판파에서 적 관문을 돌파하고 본성을 파괴하세요. 장판파를 단독 점유하면 다음 점령까지 초당 3금을 얻습니다.</p><p>빈 부지를 눌러 건설하고 건물을 다시 눌러 진화하세요. ' + PREP + '초 준비 후 첫 웨이브가 나오며 이후 ' + WAVE + '초마다 자동 출격합니다. 병사 생존 한도는 진영별 180기입니다.</p><p>궁병 → 창병 → 기병 → 궁병 순으로 강합니다. 창병 → 책사 → 기병은 약한 우세입니다. 책사는 밀집한 적에게 범위 피해를 줍니다.</p><p>영령각을 건설한 뒤 골드로 장수를 소환하세요. 중복은 승성하며 전사 후 재소환하면 1성입니다. 위패는 소환 횟수를 추가합니다.</p><p>화면을 밀거나 미니맵과 방향키로 이동합니다. 전장은 기본 2배입니다. 오른쪽 배율 버튼으로 1·2·3배를 전환하고 병사를 눌러 주변 병종을 확인하세요. 건설·장수·병력 메뉴를 열어도 시간은 흐릅니다. 작전 회의(일시 정지)에서만 전투를 멈출 수 있습니다.</p>'+button('restart','처음부터 다시 시작')+button('lobby','로비로 나가기'),'pause')}
 function warn(t){if($('#body .note').length)$('#body .note').text(t).get(0).scrollIntoView({block:'nearest'});else modal('안내','<p>'+t+'</p>'+button('deck','편성으로 돌아가기'))}
 $('#body').on('click','[data-cmd]',function(){
  let [cmd,arg,n]=$(this).data('cmd').split(' '),i=+arg,u=plots[i],msg='',price=0;
@@ -469,7 +469,7 @@ function openLobby(){mode='lobby';go=false;stage=null;$('#battle_stage').prop('h
 function launch(st){if(!LP.deck.length&&st){lobbyPage('entry');return toastLobby('장수를 편성하세요.')}stage=st;if(st){campaignFaction=st.f;campaignChapter=st.chapterIndex;}mode=st?'story':'practice';season=st?st.season:pick(PROG.season);$lobby.hide().attr('inert','');$battle.show();terrain();resize();init();last=performance.now();$('#action').trigger('focus')}
 function toastLobby(str){$lobby.find('.lobby_status').remove();$lobby.find('.lobby_content').prepend('<p class="lobby_status" role="status">'+esc(str)+'</p>')}
 function lobbyModal(title,body){modal(title,body,'lobby')}
-function showTutorial(i){tutorialPage=i;const steps=[['전투 준비','생산 부지에 건물을 배치하고 10초간 건설을 준비하세요. 준비 종료 즉시 첫 웨이브가 자동 생성되고 이후 24초마다 병력이 출격합니다. 창병·기병·궁병·책사의 상성을 고려하세요.'],['장수 소환','엔트리에서 보유 장수를 선택하세요. 영령각과 위패를 건설한 뒤 소환하며 중복 소환은 전장 3성까지 증가합니다.'],['거리 유지','궁병은 최대 사거리의 75% 이상, 책사는 50% 이상 거리에서 공격합니다. 적이 접근하면 후퇴하여 공격이 중단됩니다.'],['스토리와 성장','각 단계에서 상대 장수를 격파하고 본성을 함락하면 첫 승리 보상으로 명함을 얻습니다. 계절은 맵의 모습에, 풍향은 4분 30초마다 바뀌며 불후 제갈량이 방향을 바꿀 수 있습니다.']];lobbyModal('튜토리얼 '+(i+1)+' / '+steps.length,'<h3>'+steps[i][0]+'</h3><p>'+steps[i][1]+'</p>'+lb(i===steps.length-1?'tutorialDone':'tutorialNext',i===steps.length-1?'완료':'다음','primary')+lb('tutorialDone','건너뛰기'));}
+function showTutorial(i){tutorialPage=i;const steps=[['전투 준비','생산 부지에 건물을 배치하고 ' + PREP + '초간 건설을 준비하세요. 준비 종료 즉시 첫 웨이브가 자동 생성되고 이후 ' + WAVE + '초마다 병력이 출격합니다. 창병·기병·궁병·책사의 상성을 고려하세요.'],['장수 소환','엔트리에서 보유 장수를 선택하세요. 영령각과 위패를 건설한 뒤 소환하며 중복 소환은 전장 3성까지 증가합니다.'],['거리 유지','궁병은 최대 사거리의 75% 이상, 책사는 50% 이상 거리에서 공격합니다. 적이 접근하면 후퇴하여 공격이 중단됩니다.'],['스토리와 성장','각 단계에서 상대 장수를 격파하고 본성을 함락하면 첫 승리 보상으로 명함을 얻습니다. 계절은 맵의 모습에, 풍향은 4분 30초마다 바뀌며 불후 제갈량이 방향을 바꿀 수 있습니다.']];lobbyModal('튜토리얼 '+(i+1)+' / '+steps.length,'<h3>'+steps[i][0]+'</h3><p>'+steps[i][1]+'</p>'+lb(i===steps.length-1?'tutorialDone':'tutorialNext',i===steps.length-1?'완료':'다음','primary')+lb('tutorialDone','건너뛰기'));}
 function showRecipe(n){const req=PROG.requirements(n);let html='<div class="recipe_top">'+Art.icon(n,120)+'<div><h3>[불후] '+n+'</h3><small>EX · 고유 / 제1스킬 강화</small></div></div><ul class="recipe_list">'+req.map(x=>'<li><span>'+x.options.join(' / ')+'</span><b>'+x.cost+'성 이상 · '+(x.choice?'충족':'미충족')+'</b></li>').join('')+'</ul><h3>변경 스킬</h3>'+[3,0].map(i=>{let k=PROG.variant(n).sk[i];return '<p><strong>'+k.name+'</strong><br>'+k.msg+'</p>'}).join('')+lb('craftConfirm '+n,'재료 소비 후 조합','primary',req.some(x=>!x.choice)||LP.ex[n]?'disabled':'');lobbyModal('불후 조합',html)}
 $(document).on('click','[data-lobby]',function(){const [cmd,arg]=$(this).data('lobby').split(' ');switch(cmd){
 case 'tab':lobbyPage(arg);$lobby.find('[data-lobby="tab '+arg+'"]').trigger('focus');break;
@@ -479,7 +479,7 @@ case 'tutorial':showTutorial(0);break;
 case 'tutorialNext':showTutorial(tutorialPage+1);break;
 case 'tutorialDone':LP.tutorial=true;PROG.save();close();$lobby.find('[data-lobby="tutorial"]').trigger('focus');break;
 case 'stage':{const list=PROG.stageLists[campaignFaction],st=list[+arg];if(!STORY.isUnlocked(list,+arg,LP.cleared))break;
- lobbyModal(STORY.stageCode(st)+' · '+st.title,'<div class="stage_details"><div class="recipe_top">'+Art.icon(st.n,120)+'<div><strong>상대 '+st.n+'</strong><p>'+st.season+' 전장 · '+PROG.grades[PROG.rank[st.n]]+'</p></div></div><p>'+st.text+'</p><div class="stage_summary"><span>적 초기 병종: '+st.enemyUnits.join(' · ')+'</span><span>승리 조건: 적 본성 함락</span></div><p>'+(LP.cleared[st.id]?'첫 승리 보상 수령 완료':'첫 승리: '+st.n+' 명함 1장, 소환석 '+st.reward)+'</p>'+lb('launch '+arg,'전투 입장 · 10초 준비','primary')+'</div>');break;}
+ lobbyModal(STORY.stageCode(st)+' · '+st.title,'<div class="stage_details"><div class="recipe_top">'+Art.icon(st.n,120)+'<div><strong>상대 '+st.n+'</strong><p>'+st.season+' 전장 · '+PROG.grades[PROG.rank[st.n]]+'</p></div></div><p>'+st.text+'</p><div class="stage_summary"><span>적 초기 병종: '+st.enemyUnits.join(' · ')+'</span><span>승리 조건: 적 본성 함락</span></div><p>'+(LP.cleared[st.id]?'첫 승리 보상 수령 완료':'첫 승리: '+st.n+' 명함 1장, 소환석 '+st.reward)+'</p>'+lb('launch '+arg,'전투 입장 · '+PREP+'초 준비','primary')+'</div>');break;}
 case 'launch':{const list=PROG.stageLists[campaignFaction];if(!STORY.isUnlocked(list,+arg,LP.cleared))break;close();launch(list[+arg]);break;}
 case 'practice':launch(null);break;
 case 'entry':if(LP.deck.includes(arg))LP.deck=LP.deck.filter(n=>n!==arg);else if(LP.deck.length<8&&(LP.cards[arg]||LP.ex[arg]))LP.deck.push(arg);else return toastLobby('최대 8명까지 편성할 수 있습니다.');PROG.save();lobbyPage();$lobby.find('[data-lobby="entry '+arg+'"]').trigger('focus');break;
