@@ -39,6 +39,16 @@ const CHAPTER_HEROES={
  90:'강유',
  97:'문앙 육항'
 };
+// Length includes both production fields (410 world units each).
+function battlefield(ch=0,number=0){
+ const small=ch===1&&number<17, border=ch===1||ch>=2&&ch<6;
+ const length=ch===0?2400:small?1400:border?1840:ch<16?2400:ch<31?2800:3200;
+ const size=ch===0?'표준':small?'소규모':border?'중규모':ch<16?'대규모':ch<31?'광역':'대군단';
+ const cap=ch===0?180:small?60:border?100:ch<16?140:180;
+ const defenses=ch===0?[{name:'관문',at:.52,hp:6500}]:small?[]:border?[{name:'경계지',at:.52,hp:3500}]:[{name:'경계지',at:.30,hp:3500},{name:'관문',at:.65,hp:6500}];
+ const path=['본진',...defenses.slice().reverse().map(d=>d.name),'요충지',...defenses.map(d=>d.name),'본진'].join(' – ');
+ return {length,size,cap,defenses,path};
+}
 function createStages(roster,codes,rank,season,heroes){
  const heroUnlock={};for(const [chapter,names] of Object.entries(CHAPTER_HEROES))for(const n of names.split(' '))if(heroes[n])heroUnlock[n]=+chapter;
  // Existing roster members not named in the timeline become available during the middle story.
@@ -61,7 +71,7 @@ function createStages(roster,codes,rank,season,heroes){
    const enemyFortScale=ch===1?0.16+number*.01:Math.min(1.08,.39+(ch-2)*.009+((number-1)%4)*.025);
    stages.push({id:'episode-'+ch+'-'+number,index:stages.length,chapterIndex,number,chapter,title:beat+' · '+(final?'최종전':phase.name),beat,
     f:enemyFaction,allowedFactions,heroEnabled,availableHeroes,heroUnlock,unitTier:maxTier,families,enemyUnits,reinforcementFamilies,playerUnits,enemyFortScale,
-    n,opponent:n||phase.enemy,season:season[chapterIndex%4],rewardCard:n,reward:n?(rank[n]===4?180:100):10,
+    map:battlefield(ch,number),n,opponent:n||phase.enemy,season:season[chapterIndex%4],rewardCard:n,reward:n?(rank[n]===4?180:100):10,
     tutorial:ch===1,marketEnabled:ch>1||number>=4,shrineEnabled:heroEnabled,unlocks:ch===1?FIRST_CHAPTER_UNLOCKS[number]||'':'',
     text:chapter+' — '+beat+'. '+(ch===1?'기초 병종과 건설을 익히며 ': '')+phase.hint+(n?' '+n+'의 군단과 결전을 치른다.':'')
    });
@@ -73,5 +83,5 @@ function isUnlocked(list,index,cleared){return index>=0&&index<list.length&&(ind
 function currentChapter(list,cleared){const next=list.find(st=>!cleared[st.id]);return (next||list[list.length-1]).chapterIndex;}
 function stageCode(st){return (st.chapterIndex+1)+'-'+st.number;}
 function unitAllowed(st,u){return !st||(st.families.includes(u.f)&&u.t<=st.unitTier&&(u.a==='공통'||st.allowedFactions.includes(u.a)));}
-return {createStages,isUnlocked,currentChapter,stageCode,unitAllowed};
+return {battlefield,createStages,isUnlocked,currentChapter,stageCode,unitAllowed};
 })();

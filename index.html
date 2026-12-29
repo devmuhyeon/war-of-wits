@@ -6,7 +6,20 @@
 <link rel="stylesheet" href="story/css/lobby.css">
 <link rel="stylesheet" href="main/css/responsive.css">
 <link rel="stylesheet" href="story/css/campaign.css">
+<link rel="stylesheet" href="main/login/login.css">
 <main>
+<section id="login" aria-labelledby="login_title" hidden>
+ <div class="login_content">
+  <div class="login_art" aria-hidden="true"><img src="image/character/portraits/제갈량.webp" alt=""><img src="image/character/portraits/사마의.webp" alt=""></div>
+  <div class="login_title"><small>삼국지 ::</small><h1 id="login_title" tabindex="-1">군략쟁패</h1><p>생산하고, 편성하고, 군략으로 승부하라.</p></div>
+  <div class="login_actions">
+   <button type="button" id="google_login" disabled aria-describedby="google_notice">Google 로그인 · 준비 중</button>
+   <p id="google_notice">Google 계정 연동 전입니다.</p>
+   <button type="button" id="guest_login">게스트로 시작</button>
+   <p>게스트 진행 기록은 현재 브라우저에 저장됩니다.</p>
+  </div>
+ </div>
+</section>
 <section id="lobby" aria-label="로비" style="display:none"></section>
 <header id="battleHeader">
 <div><span class="coin"></span><b id="gold"></b><small id="income"></small></div>
@@ -14,12 +27,12 @@
 <button id="speed" aria-label="전투 속도">1×</button><button id="pause" aria-label="일시 정지 및 설정">Ⅱ</button>
 </header>
 <section id="field" aria-label="전장과 생산 부지">
-<canvas id="screen" aria-label="장판파 전장. 위아래로 밀어 이동하거나 아래 전장 탭을 선택하세요."></canvas>
+<canvas id="screen" aria-label="전장. 위아래로 밀어 이동하거나 아래 전장 탭을 선택하세요."></canvas>
 <div id="plots"></div>
 <div id="battle_stage" hidden></div>
 <div id="place"></div>
 <canvas id="mini" width="108" height="352" tabindex="0" role="slider" aria-label="미니맵 이동" aria-valuemin="0" aria-valuemax="100"></canvas>
-<button id="center" aria-label="장판파로 이동">중앙</button>
+<button id="center" aria-label="중앙 요충지로 이동">중앙</button>
 <button id="zoom" aria-pressed="false" aria-label="전장 확대">확대</button>
 <div id="toast" role="status"></div>
 </section>
@@ -38,5 +51,6 @@
 <script src="data/image_manifest.js"></script>
 <script src="main/js/artplus.js"></script>
 <script src="story/js/campaign.js"></script>
+<script src="main/login/login.js"></script>
 <script src="main/js/game.js"></script>
 </html>
