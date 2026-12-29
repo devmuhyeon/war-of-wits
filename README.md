@@ -16,7 +16,7 @@ python -m http.server 8000
 | --- | --- |
 | index.html | 게임 진입점, 화면 마크업 |
 | main/js/ | 전투·UI 제어 및 Canvas 그래픽 렌더링 |
-| main/css/ | 공통, 전투, 장수 상세 스타일 |
+| main/css/ | 공통, 전투, 장수 상세 및 반응형 스타일 |
 | story/js/ | 세력별 캠페인 스토리 및 스테이지 데이터 |
 | story/css/ | 로비·캠페인 스타일 |
 | system/js/ | 성장·등급·소환·조합·로컬 저장 |

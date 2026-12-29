@@ -1,0 +1,159 @@
+/* Mobile-first viewport layout. Loaded after the existing screen styles. */
+html, body {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+main {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+           env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+#battleHeader, #strip, main > nav,
+.lobby_header, .lobby_nav {
+  flex-shrink: 0;
+  min-width: 0;
+}
+#battleHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(39px, max-content) 44px 44px;
+  gap: 4px;
+  padding: 6px clamp(6px, 2.3vw, 12px);
+}
+#battleHeader > div:first-child {
+  min-width: 0;
+  grid-template-columns: 25px minmax(0, 1fr);
+  column-gap: 3px;
+}
+#battleHeader .coin { width: 22px; height: 22px; }
+#gold { font-size: clamp(16px, 4.7vw, 22px); overflow-wrap: anywhere; }
+#income { font-size: 11px; overflow-wrap: anywhere; }
+#battleHeader #wave { min-width: 0; font-size: clamp(11px, 3vw, 13px); overflow-wrap: anywhere; }
+#battleHeader #wave i { margin: 4px 0 0; }
+#battleHeader #wind { min-width: 0; font-size: 11px; white-space: nowrap; }
+#speed, #pause { width: 44px; height: 44px; padding: 0; }
+#field { min-width: 0; width: 100%; background: #253b32; }
+#screen { width: 100%; height: 100%; }
+#strip { padding: 5px clamp(8px, 3vw, 14px); gap: 8px; }
+#strip > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#action { flex-shrink: 0; min-width: 72px; min-height: 44px; }
+main > nav > button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 5px 0; font-size: clamp(11px, 3vw, 14px); }
+main > nav svg { width: clamp(22px, 6vw, 28px); height: clamp(22px, 6vw, 28px); margin-bottom: 2px; }
+#mini, #center, #zoom { right: clamp(5px, 2vw, 12px); }
+#center, #zoom { min-height: 44px; }
+#mini { height: clamp(88px, 19dvh, 154px); }
+#center { top: calc(16px + clamp(88px, 19dvh, 154px)); }
+#zoom { top: calc(64px + clamp(88px, 19dvh, 154px)); }
+#place { left: 7px; max-width: calc(100% - 65px); white-space: normal; padding: 5px 9px; font-size: 13px; }
+#plots span { max-width: 100%; white-space: normal; text-align: center; line-height: 1.15; overflow-wrap: anywhere; }
+
+/* Flexible lobby, stage list and card grid. */
+.lobby_header { gap: 12px; padding: clamp(10px, 3vw, 18px); }
+.lobby_header > div:first-child { min-width: 0; }
+.lobby_header h1 { font-size: clamp(21px, 5.7vw, 28px); overflow-wrap: anywhere; }
+.wallet { flex-shrink: 0; }
+.wallet strong { font-size: clamp(18px, 5vw, 24px); }
+.lobby_content { min-height: 0; min-width: 0; padding: 12px clamp(10px, 3.5vw, 20px) 18px; overflow-x: hidden; }
+.campaign_hero { min-width: 0; min-height: 0; padding: clamp(8px, 2.8vw, 14px); gap: clamp(8px, 3vw, 16px); }
+.campaign_pic { flex: 0 0 clamp(76px, 29vw, 144px); min-width: 0; }
+.campaign_pic img { width: 100%; height: auto; aspect-ratio: 1; max-width: 100%; }
+.campaign_hero > div:last-child { min-width: 0; flex: 1; }
+.campaign_hero h2 { font-size: clamp(17px, 4.5vw, 23px); overflow-wrap: anywhere; }
+.campaign_hero p { overflow-wrap: anywhere; }
+.lobby_factions { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.lobby_factions button, .lobby_nav button { min-width: 0; padding: 4px 2px; min-height: 44px; }
+.lobby_section_head { flex-wrap: wrap; gap: 6px; }
+.stage_list > li, .stage_name { min-width: 0; }
+.stage_card { min-width: 0; gap: clamp(5px, 2vw, 10px); }
+.stage_card img { flex-shrink: 0; width: clamp(42px, 13vw, 66px); height: auto; aspect-ratio: 1; }
+.stage_no, .stage_state { flex-shrink: 0; }
+.stage_name strong { font-size: clamp(13px, 3.8vw, 17px); overflow-wrap: anywhere; }
+.stage_name span, .stage_name small { overflow-wrap: anywhere; }
+.lobby_nav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 5px 8px; }
+.lobby_nav button { font-size: clamp(11px, 3.1vw, 14px); overflow-wrap: anywhere; }
+.lobby_heroes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 92px), 1fr)); }
+.portrait_btn strong, .portrait_btn small { overflow-wrap: anywhere; }
+.summon_banner img { min-width: 0; flex: 1 1 0; width: 0; }
+
+/* Native modal scrolls within the available safe viewport. */
+dialog, dialog.hero_panel {
+  width: min( calc(100% - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), 560px);
+  max-width: 100%;
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+dialog .head { gap: 8px; }
+dialog .head h2 { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+dialog .head button { flex: 0 0 44px; min-height: 44px; }
+#body { min-width: 0; padding: clamp(8px, 3vw, 14px); }
+#body .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#body .tabs { flex-wrap: wrap; }
+#body .tabs > button { flex: 1 1 0; min-width: 44px; }
+#body .codex { grid-template-columns: repeat(auto-fit, minmax(min(100%, 86px), 1fr)); }
+#body .grid > div { min-width: 0; }
+#body .hero_stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#body .hero_stats > div { flex-wrap: wrap; }
+#body .hero_stats dd { overflow-wrap: anywhere; }
+#body .skill_card { grid-template-columns: 44px minmax(0, 1fr); }
+#body .skill_icon { width: 44px; height: 44px; }
+#body .skill_meta { flex-wrap: wrap; }
+#body .recipe_top { gap: 8px; }
+#body .recipe_top > img { max-width: 38%; height: auto; }
+#body .recipe_top > div { min-width: 0; overflow-wrap: anywhere; }
+#body .recipe_list li { flex-wrap: wrap; }
+#body .recipe_list li > span { flex: 1 1 120px; min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 360px) {
+  #battleHeader { grid-template-columns: minmax(0, 1fr) minmax(42px, max-content) 44px 44px; }
+  #battleHeader #wave { grid-column: 1 / -1; grid-row: 2; }
+  #battleHeader #wave i { height: 3px; }
+  #body .hero_stats > div { display: grid; justify-items: start; }
+  #body .grid > div > button:first-child img { width: 44px; height: 44px; }
+  .lobby_heroes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 600px) {
+  .lobby_nav { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .lobby_heroes { grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); }
+  #body .codex { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #battleHeader { padding-block: 3px; }
+  #strip { padding-block: 2px; }
+  main > nav > button { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 3px; }
+  main > nav svg { margin: 0; width: 22px; height: 22px; }
+  .lobby_header { padding-block: 6px; }
+  #mini { height: 68px; }
+  #center { top: 84px; }
+  #zoom { top: 132px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+@media (min-width: 960px) {
+  .stage_list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lobby_heroes { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  #mini { height: 54px; }
+  #center { top: 70px; }
+  #zoom { top: 118px; }
+}
+@media (max-height: 290px) {
+  body { overflow: auto; }
+  main { min-height: 320px; }
+}

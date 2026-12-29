@@ -204,11 +204,19 @@ function magnify(z){
 function track(){follow=true;magnify(preferred);pan(front()-vh/2)}
 
 function resize(){let wasHome=cam>=L-vh-2;
- let h=$field.height(),w=$field.width();zoom=closeUp?w*level/W:Math.min(w/W,h/535);vw=Math.round(w/zoom);vh=Math.min(1100,Math.round(h/zoom));let ratio=Math.min(2,Math.max(1.5,window.devicePixelRatio||1));screen.width=Math.round(w*ratio);screen.height=Math.round(h*ratio);pan(cam);if(plots&&wasHome&&!closeUp)pan(L-vh)
+ const h=$field.height(),w=$field.width();if(!h||!w)return;
+ // Keep a uniform world-to-screen scale, including tall phones and landscape.
+ const centerY=Number.isFinite(vh)?cam+vh/2:cam;
+ zoom=Math.max(w/800,h/L,closeUp?w*level/W:Math.min(w/W,h/535));
+ vw=w/zoom;vh=h/zoom;
+ cx=closeUp?clamp(cx,vw/2,Math.max(vw/2,W-vw/2)):W/2;
+ const ratio=Math.min(2,Math.max(1.5,window.devicePixelRatio||1));
+ screen.width=Math.round(w*ratio);screen.height=Math.round(h*ratio);
+ pan(plots&&wasHome&&!closeUp?L-vh:centerY-vh/2);
 }
 function pan(y){cam=clamp(y,0,L-vh);let sx=$field.width()/vw,sy=$field.height()/vh;
  $('#plots').css({top:(L-337-cam)*sy,left:(vw/2-cx+38)*sx,width:308*sx,height:305*sy}).prop('inert',cam<=L-vh-339).toggle(cam>L-vh-339);
- $('#mini').attr('aria-valuenow',fmt(100*(1-cam/(L-vh))));
+ $('#mini').attr('aria-valuenow',L>vh?clamp(fmt(100*(1-cam/(L-vh))),0,100):0);
 }
 function home(){follow=false;magnify(1);pan(L-vh);refresh()}
 function front(){let a=army(0).map(x=>x.y),b=army(1).map(x=>x.y);let y=Math.min(...a,base[0]),z=Math.max(...b,base[1]);return y-z>vh*.64?y-Math.min(40,vh*.11):(y+z)/2}
@@ -398,8 +406,8 @@ $('#action').on('click',()=>{if(over)return result();if(!go){if(!deck.length)ret
 $('#close').on('click',close);$('dialog').on('cancel',e=>{e.preventDefault();close()});
 $('#speed').on('click',function(){speed=speed==1?2:1;$(this).text(speed+'×').attr('aria-label','전투 속도 '+speed+'배')});$('#pause').on('click',pause);
 let drag=null,moved=false;
-$field.on('pointerdown',e=>{if($(e.target).closest('#mini,#center,#zoom').length)return;drag={y:e.clientY,x:e.clientX,ox:cx,c:cam};moved=false}).on('pointermove',e=>{if(!drag)return;if(Math.hypot(drag.y-e.clientY,drag.x-e.clientX)>6){moved=true;follow=false;if(closeUp)cx=clamp(drag.ox+(drag.x-e.clientX)/zoom,vw/2,384-vw/2);pan(drag.c+(drag.y-e.clientY)/zoom)}}).on('wheel',e=>{follow=false;pan(cam+e.originalEvent.deltaY)});
-$(document).on('pointerup pointercancel',()=>drag=null).on('keydown',e=>{if(dlg.open||mode==='lobby')return;if(e.key=='Escape')pause();if(closeUp&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();cx=clamp(cx+(e.key=='ArrowLeft'?-36:36),vw/2,384-vw/2);pan(cam)}if(['ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();follow=false;pan(({ArrowUp:cam-125,ArrowDown:cam+125,Home:0,End:L})[e.key])}});
+$field.on('pointerdown',e=>{if($(e.target).closest('#mini,#center,#zoom').length)return;drag={y:e.clientY,x:e.clientX,ox:cx,c:cam};moved=false}).on('pointermove',e=>{if(!drag)return;if(Math.hypot(drag.y-e.clientY,drag.x-e.clientX)>6){moved=true;follow=false;if(closeUp)cx=clamp(drag.ox+(drag.x-e.clientX)/zoom,vw/2,Math.max(vw/2,384-vw/2));pan(drag.c+(drag.y-e.clientY)/zoom)}}).on('wheel',e=>{follow=false;pan(cam+e.originalEvent.deltaY)});
+$(document).on('pointerup pointercancel',()=>drag=null).on('keydown',e=>{if(dlg.open||mode==='lobby')return;if(e.key=='Escape')pause();if(closeUp&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();cx=clamp(cx+(e.key=='ArrowLeft'?-36:36),vw/2,Math.max(vw/2,384-vw/2));pan(cam)}if(['ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();follow=false;pan(({ArrowUp:cam-125,ArrowDown:cam+125,Home:0,End:L})[e.key])}});
 $('#plots').on('click','button',function(e){if(!moved||e.originalEvent?.detail===0){let ix=+$(this).data('i');if(closeUp||cam<L-vh-2)home();build(ix)}});
 $('#mini').on('pointerdown pointermove',function(e){if(e.type=='pointerdown')this.setPointerCapture(e.pointerId);else if(!this.hasPointerCapture(e.pointerId))return;follow=false;pan((e.clientY-this.getBoundingClientRect().top)/this.offsetHeight*L-vh/2)});
 $('#zoom').on('click',function(){
@@ -420,7 +428,7 @@ $('#screen').on('click',function(e){
  }
  modal('선택 지점의 유닛',body+button('close','전투 계속','gold'))
 });
-$(window).on('resize',()=>{if(mode!=='lobby')resize()});terrain();resize();init();
+$(window).on('resize orientationchange',()=>{if(mode!=='lobby')resize()});if(window.visualViewport)$(window.visualViewport).on('resize',()=>{if(mode!=='lobby')resize()});if(window.ResizeObserver){const fieldObserver=new window.ResizeObserver(()=>{if(mode!=='lobby')resize()});fieldObserver.observe($field[0]);}terrain();resize();init();
 let lobbyTab='story',campaignFaction='촉',tutorialPage=0;
 const $lobby=$('#lobby'),$battle=$('#battleHeader,#field,#strip,nav');
 const LP=PROG.state;
