@@ -11,7 +11,7 @@ function configureMap(st){
 }
 let mode='lobby',stage=null,season='봄',wind=0,windNext=270,settled=false;
 const WAVE=8,LIMIT=2100,PREP=5;
-let prepareRemaining=PREP,acc=0;
+let prepareRemaining=PREP,acc=0,enemyRecoveryGold=0,recoveryTotal=[0,0];
 let C,cam=0,vh,vw,zoom,follow=false,rng=733,time,gold,wave,next,unitsOn,forts,plots,enemy,go,over,speed,market,stop,slots,tickets,owner,zones,fx,deck,seq,faction='촉',panel='',lastView=0,frame=0;
 const random=()=>((rng=rng*16807%2147483647)/2147483647),R=n=>fmt(random()*n),rect=(x,y,w,h,c)=>{C.fillStyle=c;C.fillRect(fmt(x),fmt(y),Math.ceil(w),Math.ceil(h))};
 function oval(x,y,w,h,c){C.fillStyle=c;C.beginPath();C.ellipse(x,y,w,h,0,0,7);C.fill()}
@@ -76,7 +76,7 @@ function terrain(){
  }
 }
 function init(){
- time=0;wave=0;next=0;speed=1;go=false;prepareRemaining=PREP;acc=0;over=false;settled=false;wind=R(8);windNext=270;gold=520;market=stop=slots=tickets=seq=0;owner=-1;zones=[];fx=[];unitsOn=[];forts=[];plots=Array(16).fill(null);enemy=[];deck=mode==='practice'?'유비 관우 장비 제갈량 조조 주유 맹획 화타'.split(' '):PROG.state.deck.filter(n=>!stage||stage.availableHeroes.includes(n));
+ time=0;wave=0;next=0;speed=1;go=false;prepareRemaining=PREP;acc=0;over=false;settled=false;wind=R(8);windNext=270;gold=520;enemyRecoveryGold=0;recoveryTotal=[0,0];market=stop=slots=tickets=seq=0;owner=-1;zones=[];fx=[];unitsOn=[];forts=[];plots=Array(16).fill(null);enemy=Array(16).fill(null);deck=mode==='practice'?'유비 관우 장비 제갈량 조조 주유 맹획 화타'.split(' '):PROG.state.deck.filter(n=>!stage||stage.availableHeroes.includes(n));
  for(let j of [0,1]){
  for(let pos of positions[j]){let h=pos.hp;if(j&&stage)h*=stage.enemyFortScale;forts.push({n:pos.n,x:192,y:pos.y,h,hp:h,d:26,r:24,team:j,fort:true,f:9,cd:1})}
  const initialUnits=stage?(j?stage.enemyUnits:stage.playerUnits):['징집병','투석병','농민'];
@@ -100,13 +100,20 @@ function prepare(dt){
  if(go||over)return;prepareRemaining=Math.max(0,prepareRemaining-dt);
  if(prepareRemaining<=.00001){prepareRemaining=0;go=true;send();$('#speed').prop('disabled',false);toast('1차 웨이브 출격');hud()}
 }
+function spendRecovery(){
+ const action=RECOVERY.plan({units,buildings:enemy,budget:enemyRecoveryGold,opponents:army(0),families:stage?stage.families:[0,1,2,3,4,5],maxTier:stage?stage.unitTier:4,faction:stage?stage.f:null,leaders:leaders(1)});
+ if(!action)return;
+ enemyRecoveryGold-=action.unit.cost;
+ enemy[action.index]={...action.unit};
+}
 function send(){
  wave++;next=wave*WAVE;
  const reinforcements=stage?stage.reinforcementFamilies:[2,1,4,5,3,2,1];
- if(reinforcements.length&&wave%4===0&&wave<=28){let k=reinforcements[(wave/4-1)%reinforcements.length];enemy.push({...units.find(u=>u.f===k&&u.t===1)})}
+ if(reinforcements.length&&wave%4===0&&wave<=28){let k=reinforcements[(wave/4-1)%reinforcements.length];let ix=enemy.findIndex(u=>!u);if(ix>=0)enemy[ix]={...units.find(u=>u.f===k&&u.t===1)}}
  if(wave%3===0){let b=enemy.filter(x=>x&&x.t<(stage?stage.unitTier:4)).sort((x,y)=>x.t-y.t)[0];if(b){let up=units.find(u=>u.f==b.f&&u.t==b.t+1&&(u.t<4||u.a=='공통'||(stage?u.a===stage.f:leaders(1).some(a=>a.a==u.a))));if(up&&(up.t<4||leaders(1).length))Object.assign(b,up)}}
  if(stage){if(stage.n&&wave===2)summon(stage.n,1)}
  else if(wave%5===0&&leaders(1).length<4){const pool=['여포','조조','장료','손책','육손','강유','축융'].filter(n=>!leaders(1).some(a=>a.n===n));if(pool.length)summon(pick(pool),1)}
+ if(enemyRecoveryGold>0)spendRecovery();
  for(let j of [0,1]){let count=army(j).filter(x=>x.f<6).length,ix=0;
  for(let u of (j?enemy:plots))if(u&&u.f<6)for(let i=0;i<u.k&&count<map.cap;i++){
  let x=192+(ix%10-4.5)*15;
@@ -138,7 +145,8 @@ function damage(a,b,val){
  if(b.hp<=0)return;
  if(!b.fort&&b.z&&Math.random()<b.z*.0006)return;
  val*=(1+(a.power||0)-(a.weak||0))*(1-(b.guard||0));
- let block=Math.min(val,b.shield||0);b.shield-=block;b.hp-=val-block;b.flash=time+.12
+ let block=Math.min(val,b.shield||0);b.shield=(b.shield||0)-block;b.hp-=val-block;b.flash=time+.12;
+ if(b.fort&&b.hp<=0){const amount=RECOVERY.award(b);if(amount){recoveryTotal[b.team]+=amount;if(b.team===0)gold+=amount;else enemyRecoveryGold+=amount;toast((b.team?'적군':'아군')+' '+b.n+' 함락 · 복구 골드 +'+amount);effect(b,b,'#ffe68c','복구 +'+amount)}}
 }
 function effect(a,b,color,msg=''){if(fx.length<140)fx.push({x:a.x,y:a.y,X:b.x,Y:b.y,color,msg,end:time+(msg?.95:.23)})}
 function nearby(arr,a,r,k=999,includeHidden=false){return arr.filter(x=>x.hp>0&&(includeHidden||!(x.hiddenUntil>time&&x.team!==a.team))&&dist(x,a)<=r).sort((x,y)=>dist(x,a)-dist(y,a)||x.id-y.id).slice(0,k)}
@@ -313,7 +321,7 @@ function close(){dlg.close();panel='';let focus=document.activeElement?.dataset?
 function numbers(){
  let map=new Map();for(let a of unitsOn){if(!map.has(a.n))map.set(a.n,[0,0,a.f]);map.get(a.n)[a.team]++}
  let rows=[...map].sort((a,b)=>a[1][2]-b[1][2]).map(([n,[a,b,f]])=>'<tr><td>'+n+'</td><td>'+([...F,'장수','소환물'][f])+'</td><td>'+a+'</td><td>'+b+'</td></tr>').join('');
- return '<p><b>요충지</b> · '+(owner<0?'중립':owner?'적군 점령':'아군 점령')+'</p><p><small>'+forts.map(f=>(f.team?'적군 ':'아군 ')+f.n+' '+Math.max(0,Math.ceil(f.hp))).join(' · ')+'</small></p><table><thead><tr><th>병종</th><th>계열</th><th>아군</th><th>적군</th></tr></thead><tbody>'+rows+'<tr><th colspan="2">전체 생존</th><td>'+army(0).length+'</td><td>'+army(1).length+'</td></tr></tbody></table>'
+ return '<p><b>요충지</b> · '+(owner<0?'중립':owner?'적군 점령':'아군 점령')+'</p><p><small>'+forts.map(f=>(f.team?'적군 ':'아군 ')+f.n+' '+Math.max(0,Math.ceil(f.hp))).join(' · ')+'</small></p><p>복구 골드 지급 누계 · 아군 '+recoveryTotal[0]+'금 / 적군 '+recoveryTotal[1]+'금</p><table><thead><tr><th>병종</th><th>계열</th><th>아군</th><th>적군</th></tr></thead><tbody>'+rows+'<tr><th colspan="2">전체 생존</th><td>'+army(0).length+'</td><td>'+army(1).length+'</td></tr></tbody></table>'
 }
 function lineBtn(cmd,title,detail,c,lock=''){return button(cmd,'<span>'+title+'<small>'+detail+'</small></span><b>'+(lock||c+' 금')+'</b>','line '+(lock||c>gold?'dim':''))}
 function allowed(u){return STORY.unitAllowed(stage,u)&&(u.t<4||leaders(0).some(x=>u.a==='공통'||u.a===x.a))}
@@ -382,7 +390,7 @@ function hero(n){
  heroFocus=n;let h=PROG.state.ex[n]&&(PROG.state.variants[n]||!PROG.state.cards[n])&&mode==='story'?PROG.variant(n):H[n];modal(n+' · '+h.a,heroDetail(h),'hero')
 }
 function result(timeout=false){const victory=forts.find(f=>f.team===1&&f.n==='본성').hp<=0;timeout=timeout||(!victory&&forts.find(f=>f.team===0&&f.n==='본성').hp>0&&time>=LIMIT);let reward='';if(!settled){settled=true;if(mode==='story'&&stage&&victory&&PROG.complete(stage))reward='<p class="reward">첫 승리 보상 · '+(stage.rewardCard?stage.rewardCard+' 명함 1장 · ':'')+'소환석 '+stage.reward+'</p>';}if(victory&&stage){const list=PROG.stages,nextStage=list[list.indexOf(stage)+1];if(nextStage)campaignChapter=nextStage.chapterIndex;}modal(victory?'승리 · 적 본성 함락':timeout?'시간 종료 · 무승부':'패배 · 아군 본성 함락','<p>'+wave+'차 웨이브 · '+fmt(time)+'초</p>'+reward+numbers()+(victory&&stage&&PROG.stages[PROG.stages.indexOf(stage)+1]?button('nextStage','다음 스테이지','gold'):'')+button('lobby','로비로 돌아가기','gold')+button('reset','다시 시작'))}
-function pause(){modal('작전 회의',button('close','게임으로 돌아가기','gold')+'<p>'+map.path+' 전장에서 적 본성을 파괴하세요. 요충지를 단독 점유하면 다음 점령까지 초당 3금을 얻습니다.</p><p>빈 부지를 눌러 건설하고 건물을 다시 눌러 진화하세요. ' + PREP + '초 준비 후 첫 웨이브가 나오며 이후 ' + WAVE + '초마다 자동 출격합니다. 병사 생존 한도는 진영별 '+map.cap+'기입니다.</p><p>궁병 → 창병 → 기병 → 궁병 순으로 강합니다. 창병 → 책사 → 기병은 약한 우세입니다. 책사는 밀집한 적에게 범위 피해를 줍니다.</p><p>영령각을 건설한 뒤 골드로 장수를 소환하세요. 중복은 승성하며 전사 후 재소환하면 1성입니다. 위패는 소환 횟수를 추가합니다.</p><p>화면을 밀거나 미니맵과 방향키로 이동합니다. 전장은 기본 2배입니다. 오른쪽 배율 버튼으로 1·2·3배를 전환하고 병사를 눌러 주변 병종을 확인하세요. 건설·장수·병력 메뉴를 열어도 시간은 흐릅니다. 작전 회의(일시 정지)에서만 전투를 멈출 수 있습니다.</p>'+button('restart','처음부터 다시 시작')+button('lobby','로비로 나가기'),'pause')}
+function pause(){modal('작전 회의',button('close','게임으로 돌아가기','gold')+'<p>'+map.path+' 전장에서 적 본성을 파괴하세요. 요충지를 단독 점유하면 다음 점령까지 초당 3금을 얻습니다.</p><p>빈 부지를 눌러 건설하고 건물을 다시 눌러 진화하세요. ' + PREP + '초 준비 후 첫 웨이브가 나오며 이후 ' + WAVE + '초마다 자동 출격합니다. 병사 생존 한도는 진영별 '+map.cap+'기입니다.</p><p>경계지가 함락되면 잃은 진영에 '+RECOVERY.awards['경계지']+'금, 관문 함락 시 '+RECOVERY.awards['관문']+'금을 즉시 지급합니다.</p><p>궁병 → 창병 → 기병 → 궁병 순으로 강합니다. 창병 → 책사 → 기병은 약한 우세입니다. 책사는 밀집한 적에게 범위 피해를 줍니다.</p><p>영령각을 건설한 뒤 골드로 장수를 소환하세요. 중복은 승성하며 전사 후 재소환하면 1성입니다. 위패는 소환 횟수를 추가합니다.</p><p>화면을 밀거나 미니맵과 방향키로 이동합니다. 전장은 기본 2배입니다. 오른쪽 배율 버튼으로 1·2·3배를 전환하고 병사를 눌러 주변 병종을 확인하세요. 건설·장수·병력 메뉴를 열어도 시간은 흐릅니다. 작전 회의(일시 정지)에서만 전투를 멈출 수 있습니다.</p>'+button('restart','처음부터 다시 시작')+button('lobby','로비로 나가기'),'pause')}
 function warn(t){if($('#body .note').length)$('#body .note').text(t).get(0).scrollIntoView({block:'nearest'});else modal('안내','<p>'+t+'</p>'+button('deck','편성으로 돌아가기'))}
 $('#body').on('click','[data-cmd]',function(){
  let [cmd,arg,n]=$(this).data('cmd').split(' '),i=+arg,u=plots[i],msg='',price=0;
@@ -517,7 +525,7 @@ case 'stage':{const list=PROG.stages,st=list[+arg];if(!STORY.isUnlocked(list,+ar
  const special=units.filter(u=>STORY.unitAllowed(st,u)&&u.t===4).map(u=>u.n).join(' · ');
  const reward=st.rewardCard?st.rewardCard+' 명함 1장 · 소환석 '+st.reward:'소환석 '+st.reward;
  const heroNotice=!st.heroEnabled?'아직 장수 소환이 해금되지 않았습니다.':!entry.length?'조건에 맞는 편성 장수가 없어 병종만으로 도전합니다.':'출전 엔트리: '+entry.join(' · ');
- lobbyModal(STORY.stageCode(st)+' · '+st.beat,'<div class="stage_details">'+(st.n?'<div class="recipe_top">'+Art.icon(st.n,100)+'<div><strong>상대 '+st.n+'</strong><p>'+st.season+' 전장 · '+PROG.grades[PROG.rank[st.n]]+'</p></div></div>':'<p>상대 '+st.opponent+' · '+st.season+' 전장</p>')+'<p>'+st.text+'</p>'+(st.unlocks?'<p><strong>이번 스테이지 해금: </strong>'+st.unlocks+'</p>':'')+'<div class="stage_rules"><h3>전장 · '+st.map.size+'</h3><p>'+st.map.path+'</p><p>진영별 일반 병력 최대 '+st.map.cap+'기</p><h3>적군 병종 · 초기 웨이브</h3><ul>'+initial+'</ul><h3>추가 생산 병종</h3><p>'+(reserve||'없음')+'</p><h3>적군 진화 가능</h3><p>'+(upgradeTypes||'없음')+'</p><h3>아군 사용 제한</h3><p>'+st.allowedFactions.join(' · ')+' 장수 및 특수병종 · T'+st.unitTier+'까지</p><p>기본병종: '+ally+'</p><p>'+heroNotice+'</p><p>보유 중 사용 가능 장수 '+deploy.length+'명 / 전체 '+st.availableHeroes.length+'명</p><details><summary>사용 가능 장수 목록</summary><p>'+(st.availableHeroes.join(' · ')||'없음')+'</p></details><details><summary>사용 가능 특수병종 목록</summary><p>'+(special||'아직 해금되지 않음')+'</p></details></div><p>승리 조건: 적 본성 함락</p><p>'+(LP.cleared[st.id]?'첫 승리 보상 수령 완료':'첫 승리: '+reward)+'</p>'+lb('launch '+arg,'전투 입장 · '+PREP+'초 준비','primary')+'</div>');break;}
+ lobbyModal(STORY.stageCode(st)+' · '+st.beat,'<div class="stage_details">'+(st.n?'<div class="recipe_top">'+Art.icon(st.n,100)+'<div><strong>상대 '+st.n+'</strong><p>'+st.season+' 전장 · '+PROG.grades[PROG.rank[st.n]]+'</p></div></div>':'<p>상대 '+st.opponent+' · '+st.season+' 전장</p>')+'<p>'+st.text+'</p>'+(st.unlocks?'<p><strong>이번 스테이지 해금: </strong>'+st.unlocks+'</p>':'')+'<div class="stage_rules"><h3>전장 · '+st.map.size+'</h3><p>'+st.map.path+'</p><p>진영별 일반 병력 최대 '+st.map.cap+'기</p>'+(st.map.defenses.length?'<p>방어시설 상실 보상: '+st.map.defenses.map(d=>d.name+' '+RECOVERY.awards[d.name]+'금').join(' · ')+'</p>':'')+'<h3>적군 병종 · 초기 웨이브</h3><ul>'+initial+'</ul><h3>추가 생산 병종</h3><p>'+(reserve||'없음')+'</p><h3>적군 진화 가능</h3><p>'+(upgradeTypes||'없음')+'</p><h3>아군 사용 제한</h3><p>'+st.allowedFactions.join(' · ')+' 장수 및 특수병종 · T'+st.unitTier+'까지</p><p>기본병종: '+ally+'</p><p>'+heroNotice+'</p><p>보유 중 사용 가능 장수 '+deploy.length+'명 / 전체 '+st.availableHeroes.length+'명</p><details><summary>사용 가능 장수 목록</summary><p>'+(st.availableHeroes.join(' · ')||'없음')+'</p></details><details><summary>사용 가능 특수병종 목록</summary><p>'+(special||'아직 해금되지 않음')+'</p></details></div><p>승리 조건: 적 본성 함락</p><p>'+(LP.cleared[st.id]?'첫 승리 보상 수령 완료':'첫 승리: '+reward)+'</p>'+lb('launch '+arg,'전투 입장 · '+PREP+'초 준비','primary')+'</div>');break;}
 case 'launch':{const list=PROG.stages;if(!STORY.isUnlocked(list,+arg,LP.cleared))break;close();launch(list[+arg]);break;}
 case 'practice':launch(null);break;
 case 'entry':if(LP.deck.includes(arg))LP.deck=LP.deck.filter(n=>n!==arg);else if(LP.deck.length<8&&(LP.cards[arg]||LP.ex[arg]))LP.deck.push(arg);else return toastLobby('최대 8명까지 편성할 수 있습니다.');PROG.save();lobbyPage();$lobby.find('[data-lobby="entry '+arg+'"]').trigger('focus');break;
