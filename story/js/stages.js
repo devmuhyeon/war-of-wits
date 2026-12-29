@@ -1,25 +1,77 @@
-// Campaign storyline and stage generation.
+// Campaign rules and stable stage IDs. Adding EPISODES entries extends the campaign.
 const STORY=(()=>{
-const chapters={'촉':['의병의 맹세','한실의 길','서천의 뜻','북벌의 유산'],'위':['난세의 기치','중원의 질서','북방의 전선','사마의의 시대'],'오':['강동의 시작','대강의 방어','강남의 연합','장강의 수호'],'군':['황건의 물결','군웅의 각축','변방의 맹약','천하의 길']};
-const plot={
- '촉':['한실이 무너진 변방에서 작은 의병대를 이끈다. 유비가 민가를 지킬 병력을 맡기며, 당신은 민심과 군량을 모으기 시작한다.','전란에 떠밀린 백성을 이끌어 형주로 향한다. 관우·장비와 함께 통로를 열고 흩어진 인재를 규합한다.','서천으로 들어서며 험한 산길과 관문을 넘어야 한다. 방통과 법정이 서로 다른 진격책을 제안하고 당신은 보급선을 지킨다.','제갈량의 군략을 계승해 북방으로 향한다. 강유와 함께 마지막 관문을 시험하며 촉의 미래를 결정한다.'],
- '위':['난세에 뜻을 세운 조조가 당신을 별동대 지휘관으로 삼는다. 흩어진 병사와 군량을 정비한다.','중원 각지의 제후와 맞서며 전열과 보급을 점검한다. 조인과 하후연의 군대를 만나 전술을 익힌다.','북방의 기병과 수비선을 돌파해야 한다. 장료와 가후가 당신의 부대 운용을 시험한다.','사마의와 문앙이 새로운 전장의 질서를 두고 맞선다. 당신은 위의 군웅들과 마지막 방어선을 굳힌다.'],
- '오':['손견이 강동의 독자적인 군세를 정비한다. 당신은 강가의 작은 진지를 맡아 수비와 병력 운용을 익힌다.','손책의 뒤를 따라 강동 군현을 연결한다. 장강을 건너는 병력과 군량을 확보한다.','주유와 노숙이 연합을 계획한다. 여몽·육손과 함께 적의 진형을 무너뜨리는 법을 익힌다.','육항과 손권의 후계 군세가 강변의 요새를 지킨다. 당신은 강동의 방어선을 완성할 장수를 모은다.'],
- '군':['황건의 난으로 질서가 무너진다. 당신은 어느 한 나라에 속하지 않은 군웅들과 살아남을 길을 찾는다.','동탁과 원소 등 각지 제후가 세력을 넓힌다. 군웅들의 서로 다른 군세를 마주하며 협력자를 찾는다.','서량의 기병, 북평의 백마, 남중의 맹수까지 다양한 군세를 만난다. 당신은 이들의 전투 기술을 받아들인다.','군웅들의 결전이 시작된다. 엄백호와 같은 독립 세력까지 연합시켜 자신만의 군단을 완성한다.']};
-const events={
- '간옹':'피난민의 통행로','등지':'사신의 약속','감부인':'피난민 호송','미부인':'잃어버린 수레','오부인':'서천의 안정','관흥':'청년의 첫 창','장포':'전열의 시험','마량':'백미의 보급책','장완':'군량 수송','비의':'화친의 서신','황월영':'기관의 실험','마초':'서량의 창끝','황충':'노장의 활','위연':'험로의 독단','손상향':'강동의 혼약','서서':'갈림길의 책략','유비':'의병의 깃발','관우':'장판의 수문장','장비':'단교의 함성','조운':'백마의 호위','제갈량':'천기의 시험','방통':'연환의 구상','법정':'서천의 계책','강유':'북벌의 결의',
- '악진':'선봉의 영지','조비':'군율의 검증','우금':'정렬된 창벽','방덕':'백마의 결투','순유':'군량의 회랑','서황':'정예의 행군','조인':'요새 방어','정욱':'수비의 계책','하후연':'먼 길의 기병','장합':'변형되는 전열','전위':'호위의 벽','순욱':'왕도의 책상','조조':'중원의 군령','사마의':'인내의 포석','곽가':'선견의 밤','장료':'합비의 길','하후돈':'불굴의 진격','가후':'계략의 교차','허저':'철벽의 호위','문앙':'질풍의 돌파',
- '대교':'강가의 구호','소교':'연합의 서신','한당':'강변 수비','정보':'노장의 명령','제갈근':'사절의 교섭','주태':'호위의 맹세','능통':'전열의 재정비','장소':'강동의 창고','손책':'소패왕의 진격','태사자':'두 장수의 결투','황개':'불길의 준비','서성':'강안의 방벽','손견':'강동의 맹호','손권':'장강의 군령','주유':'대도독의 전계','육손':'불꽃의 전선','감녕':'야간 기습','노숙':'연합의 보급','여몽':'백의의 행군','육항':'강동의 마지막 관문',
- '유표':'형주의 통행증','여령기':'기마의 맹세','화웅':'관문의 선봉','문추':'하북의 돌격','축융':'남중의 부름','고순':'함진의 방벽','원술':'옥새의 군진','저수':'하북의 계책','노식':'스승의 훈련','마등':'서량의 맹약','안량':'창 끝의 대결','전풍':'충언의 시험','초선':'군웅의 교란','화타':'전장의 의술','장각':'황천의 깃발','동탁':'서량의 위압','여포':'비장의 결전','원소':'하북의 대군','공손찬':'백마의 전선','맹획':'남중의 결집','엄백호':'산채의 왕'};
+const PHASES=[
+ {name:'전초전',enemy:'적 전초군',hint:'초기 적군을 정리하고 진격로를 확보한다.'},
+ {name:'전열 공방',enemy:'적 전열군',hint:'적군의 병종에 맞춰 전열을 구성한다.'},
+ {name:'요충지 공방',enemy:'적 수비군',hint:'적 관문과 요충지를 돌파한다.'},
+ {name:'군단 결전',enemy:'적 주력군',hint:'주력군과 맞서 적 본성을 함락한다.'}
+];
+const CHAPTER_HEROES={
+ 1:'유비 관우 장비 간옹 장각',
+ 3:'조조 손견 공손찬',
+ 8:'악진 하후돈 하후연 조인 전위 허저',
+ 9:'원소 원술 마등 화웅 여포 고순 안량 문추 동탁 초선',
+ 11:'여령기',
+ 14:'전풍 저수 조운',
+ 18:'가후 노식',
+ 19:'황권 유표',
+ 20:'태사자',
+ 22:'미부인 감부인',
+ 24:'순욱 곽가 순유 정욱 조비',
+ 25:'손책 주유 장소 한당 정보 황개 주태 대교 소교 엄백호',
+ 28:'방덕',
+ 31:'장료 서황 장합 우금',
+ 38:'손권 제갈근 노숙 능통 감녕 서성',
+ 42:'서서 등지',
+ 45:'제갈량 황월영',
+ 51:'손상향',
+ 56:'방통',
+ 62:'황충 위연',
+ 66:'마초',
+ 68:'법정',
+ 69:'오부인 장완',
+ 71:'마량 비의',
+ 73:'여몽',
+ 78:'관흥 장포',
+ 81:'화타 사마의',
+ 84:'육손',
+ 86:'맹획 축융',
+ 90:'강유',
+ 97:'문앙 육항'
+};
 function createStages(roster,codes,rank,season,heroes){
-const stageLists={};
-for(const f of Object.keys(roster)){const names=codes.slice(0,5).flatMap(c=>roster[f][c].split(' '));stageLists[f]=names.map((n,i)=>{const ch=Math.min(3,Math.floor(i/names.length*4));const first=Math.ceil(ch*names.length/4),role=heroes[n].role;
-const support=i===0?'투석병':/기병|돌격|기동|추격|쇄도/.test(role)?'척후병':/진법|술법|책략|장판|화공|화염|독|교란/.test(role)&&heroes[n].m>heroes[n].p?'서생':'투석병';
-return {id:f+'-'+i,n,f,chapterIndex:ch,number:i-first+1,season:season[ch],chapter:chapters[f][ch],title:events[n],text:plot[f][ch]+' 이번 임무는 '+events[n]+'이다. '+n+'의 군단과 결전을 치러 뜻을 증명하면 그를 동료로 맞이할 수 있다.',reward:rank[n]===4?180:100,enemyUnits:['징집병',support,'농민']}});}
-return stageLists;
+ const heroUnlock={};for(const [chapter,names] of Object.entries(CHAPTER_HEROES))for(const n of names.split(' '))if(heroes[n])heroUnlock[n]=+chapter;
+ // Existing roster members not named in the timeline become available during the middle story.
+ for(const n of Object.keys(heroes))if(!heroUnlock[n])heroUnlock[n]=70;
+ const stages=[];
+ EPISODES.forEach(([chapter,fac,boss,enemyFaction,beatText],chapterIndex)=>{
+  const ch=chapterIndex+1,allowedFactions=[...fac],beats=beatText.split('|');
+  if(beats.length!==5)throw Error('Episode '+ch+' needs five story beats.');
+  for(let number=1;number<=20;number++){
+   const beat=beats[Math.floor((number-1)/4)],phase=PHASES[(number-1)%4];
+   const final=number===20,n=final&&heroes[boss]?boss:null;
+   const heroEnabled=ch>1||number>=17,availableHeroes=Object.keys(heroes).filter(h=>heroEnabled&&heroUnlock[h]<=ch&&allowedFactions.includes(heroes[h].a));
+   const maxTier=ch<5?1:ch<13?2:ch<23?3:4;
+   const families=[0,1];if(ch>1||number>=5)families.push(3);if(ch>1||number>=9)families.push(2);if(ch>=3)families.push(5);if(ch>=4)families.push(4);
+   const support=ch===1&&number<5?'농민':((number+chapterIndex)%3===0&&families.includes(2))?'척후병':families.includes(3)?'투석병':'징집병';
+   const extra=families.includes(4)&&number%4===0?'서생':families.includes(5)&&number%4===3?'약초꾼':'농민';
+   const enemyUnits=ch===1&&number===1?['농민']:ch===1&&number===2?['농민','징집병']:['징집병',support,extra];
+   const reinforcementFamilies=ch===1&&number<9?[]:families.filter(f=>f!==0);
+   const playerUnits=ch===1&&number===1?['농민']:ch===1&&number<5?['농민','징집병']:['징집병',families.includes(3)?'투석병':'척후병','농민'];
+   const enemyFortScale=ch===1?0.16+number*.01:Math.min(1.08,.39+(ch-2)*.009+((number-1)%4)*.025);
+   stages.push({id:'episode-'+ch+'-'+number,index:stages.length,chapterIndex,number,chapter,title:beat+' · '+(final?'최종전':phase.name),beat,
+    f:enemyFaction,allowedFactions,heroEnabled,availableHeroes,heroUnlock,unitTier:maxTier,families,enemyUnits,reinforcementFamilies,playerUnits,enemyFortScale,
+    n,opponent:n||phase.enemy,season:season[chapterIndex%4],rewardCard:n,reward:n?(rank[n]===4?180:100):10,
+    tutorial:ch===1,marketEnabled:ch>1||number>=13,shrineEnabled:heroEnabled,
+    text:chapter+' — '+beat+'. '+(ch===1?'기초 병종과 건설을 익히며 ': '')+phase.hint+(n?' '+n+'의 군단과 결전을 치른다.':'')
+   });
+  }
+ });
+ return stages;
 }
 function isUnlocked(list,index,cleared){return index>=0&&index<list.length&&(index===0||!!cleared[list[index-1].id]||!!cleared[list[index].id]);}
 function currentChapter(list,cleared){const next=list.find(st=>!cleared[st.id]);return (next||list[list.length-1]).chapterIndex;}
 function stageCode(st){return (st.chapterIndex+1)+'-'+st.number;}
-return {createStages,isUnlocked,currentChapter,stageCode};
+function unitAllowed(st,u){return !st||(st.families.includes(u.f)&&u.t<=st.unitTier&&(u.a==='공통'||st.allowedFactions.includes(u.a)));}
+return {createStages,isUnlocked,currentChapter,stageCode,unitAllowed};
 })();

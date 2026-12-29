@@ -11,7 +11,7 @@ const extra={'노식':['군','전략 지휘','전풍'],'서서':['촉','책략 �
 for(const [n,[a,role,ref]] of Object.entries(extra)){const h=DB.H[ref];DB.H[n]={...h,n,a,role,sk:h.sk.map(k=>({...k})),draft:true};}
 const rank={};for(const [fac,map] of Object.entries(roster))for(const [code,names] of Object.entries(map))for(const n of names.split(' ')){if(!DB.H[n])throw Error(n);rank[n]=codes.indexOf(code);DB.H[n].grade=rank[n];}
 const season=['봄','여름','가을','겨울'],direction=['북','북동','동','남동','남','남서','서','북서'];
-const stageLists=STORY.createStages(roster,codes,rank,season,DB.H);
+const stages=STORY.createStages(roster,codes,rank,season,DB.H);
 const exNames=Object.values(roster).flatMap(r=>r.S.split(' '));
 const recipes={};
 for(const n of exNames){const h=DB.H[n],r=roster[h.a],s=r.S.split(' ').filter(x=>x!==n),a=r.A.split(' '),b=r.B.split(' '),c=r.C.split(' '),d=r.D.split(' '),i=r.S.split(' ').indexOf(n);recipes[n]=[[n],[s[i%s.length]],[s[(i+2)%s.length]],[b[i%b.length]],[a[i%a.length]],[a[(i+1)%a.length]],[d[i%d.length]],[...c]];}
@@ -29,9 +29,9 @@ function variant(n){const h=DB.H[n];const sk=h.sk.map(k=>({...k}));if(exSkills[n
 const initial=()=>({v:1,cards:{간옹:1,악진:1,대교:1,유표:1},ex:{},cleared:{},gems:600,deck:['간옹','악진','대교','유표'],variants:{},tutorial:false,elo:1000});
 let state;try{state=JSON.parse(localStorage.getItem('tk83-state'))}catch(e){}if(!state||state.v!==1)state=initial();
 function save(){try{localStorage.setItem('tk83-state',JSON.stringify(state))}catch(e){return false}return true}
-function complete(st){if(state.cleared[st.id])return false;state.cleared[st.id]=true;state.cards[st.n]=(state.cards[st.n]||0)+1;state.gems+=st.reward;save();return true}
+function complete(st){if(state.cleared[st.id])return false;state.cleared[st.id]=true;if(st.rewardCard)state.cards[st.rewardCard]=(state.cards[st.rewardCard]||0)+1;state.gems+=st.reward;save();return true}
 function requirements(n){let used={};return recipes[n].map(options=>{let cost=rank[options[0]]+1;let choice=options.find(x=>Math.min(5,state.cards[x]||0)>=cost&&(state.cards[x]||0)-(used[x]||0)>=cost);if(choice)used[choice]=(used[choice]||0)+cost;return {options,cost,choice}})}
 function craft(n){if(state.ex[n]||!recipes[n])return false;const req=requirements(n);if(req.some(x=>!x.choice))return false;for(const {choice,cost} of req)state.cards[choice]-=cost;state.ex[n]=true;state.variants[n]=true;state.deck=state.deck.filter(x=>state.cards[x]>0||state.ex[x]);save();return true}
 function draw(){if(state.gems<100)return null;state.gems-=100;let x=Math.random()*100,r=x<38?0:x<68?1:x<88?2:x<97?3:4;let pool=Object.keys(rank).filter(n=>rank[n]===r),n=pool[Math.floor(Math.random()*pool.length)];state.cards[n]=(state.cards[n]||0)+1;save();return n}
-return {grades,codes,roster,rank,season,direction,stageLists,exNames,recipes,variant,state,save,complete,requirements,craft,draw,extra};
+return {grades,codes,roster,rank,season,direction,stages,exNames,recipes,variant,state,save,complete,requirements,craft,draw,extra};
 })();
