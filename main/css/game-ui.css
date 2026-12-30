@@ -1,0 +1,96 @@
+/* 군략쟁패 — ink, aged brass, red lacquer. Original game art, not third-party UI assets. */
+:root{--ink:#15191e;--ink-deep:#0e1217;--metal:#9f8252;--metal-light:#ead2a0;--paper:#f2e7d2;--muted:#c6c5bf;--lacquer:#71342c;--ui-line:#51493d}
+#lobby{background:radial-gradient(ellipse at 50% 0,#343a3c 0,#171d22 45%,#0e1217 100%);color:var(--paper)}
+.lobby_header{position:relative;border-bottom:2px solid var(--metal);background:linear-gradient(110deg,#293238,#11181e 70%);box-shadow:0 5px 12px #0007;padding-block:10px;gap:8px;z-index:2}
+.lobby_header h1{color:#f7e7c4;font-weight:850;letter-spacing:-.045em;text-shadow:0 2px 2px #000}
+.lobby_header small{color:#d5c5aa}
+.lobby_account button,.chapter_picker>button,.lobby_section_head button{background:linear-gradient(#393c3c,#23272a);border:1px solid var(--metal);border-radius:3px;box-shadow:inset 0 1px #ffffff18,0 2px #0004}
+.wallet{background:#090f14;border:1px solid #776345;padding:3px 10px;border-radius:3px}
+.wallet strong{color:#f6d490}
+.lobby_content{color:var(--paper);background:linear-gradient(90deg,#0002,transparent 16%,transparent 84%,#0002)}
+.lobby_content h2{color:#f3dfb5;font-weight:800}
+.lobby_content p{color:#e4dfd4}
+.campaign_overview{isolation:isolate;position:relative;display:grid;align-content:end;min-height:240px;padding:18px 16px 14px;overflow:hidden;border-radius:4px;border:1px solid #b49a68;background:linear-gradient(0deg,#10161d 8%,#1a232b30 90%),url("../../image/background/hero-card-landscape.webp") center/cover;box-shadow:0 6px 16px #0006,inset 0 0 0 3px #1d2228}
+.campaign_art{position:absolute;z-index:-1;inset:0 0 0 39%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 28%);pointer-events:none}
+.campaign_art img{width:100%;height:100%;object-fit:cover;object-position:center 25%;image-rendering:auto}
+.campaign_overview:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#10161be8,#10161b42 62%,transparent),linear-gradient(0deg,#10161b 0%,#10161b80 36%,transparent 75%);pointer-events:none}
+.campaign_main{max-width:72%;padding-top:14px}
+.campaign_main small{color:#e2d0a2;font-size:var(--fs-label);font-weight:700}
+.campaign_overview h2{font-size:var(--fs-h1);line-height:1.18;margin:8px 0;color:#fff1d3;text-shadow:0 2px 5px #000}
+.campaign_main p{margin:8px 0 0;font-size:var(--fs-label)}
+.campaign_progress{height:6px;border:1px solid #ad905f;background:#10151a;border-radius:0}
+.campaign_progress span{background:#edc378}
+.campaign_deploy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #b69a6a99;padding-top:12px;margin-top:24px}
+.campaign_deploy>div{flex:1 1 8rem;min-width:0}
+.campaign_deploy small{color:#e2c894}.campaign_deploy strong{display:block;font-size:var(--fs-card)}
+.campaign_cta,.primary,#action,.gold,#login #guest_login{background:linear-gradient(#f6dca4,#c08b43);color:#21170d;border:1px solid #f7dda2;border-radius:3px;box-shadow:inset 0 0 0 2px #84532266,0 3px 0 #513827;padding:.65em 1.15em;font-weight:850;min-height:48px}
+.campaign_cta{flex:0 1 auto;min-width:7rem;font-size:var(--fs-heading)}
+.chapter_picker{margin:16px 0;gap:8px}.chapter_selector select{background:#20262b;border-color:#9c845d;border-radius:3px}
+.stage_section .lobby_section_head{border-bottom:1px solid var(--metal);padding-bottom:10px;align-items:center;gap:8px}
+.stage_section .lobby_section_head h2{color:#f2d6a5}
+.stage_board{gap:9px}
+.stage_node{isolation:isolate;position:relative;background:linear-gradient(135deg,#303538,#171d22);border:1px solid #746b58;border-radius:3px;min-height:140px;height:100%;box-shadow:inset 0 1px #ffffff10,0 3px 5px #0005;overflow:hidden}
+.stage_emblem{width:50%;position:absolute;right:0;top:0;z-index:-1;opacity:.5;mask-image:linear-gradient(90deg,transparent,#000 40%);pointer-events:none}
+.stage_emblem img{width:100%;height:auto;display:block}
+.stage_node >strong{color:#fff0d7;text-shadow:0 1px 3px #000;min-height:2.5em}
+.stage_node.is_open{background:linear-gradient(130deg,#644035,#242a2b);border:1px solid #e5c07c;box-shadow:inset 0 0 0 2px #97724050,0 3px 5px #0008}
+.stage_node.is_locked{background:linear-gradient(130deg,#23292c,#171c20)}
+.stage_node.is_locked .stage_emblem{opacity:.28}
+.stage_node .stage_state{border-color:#77664b;font-weight:700}
+.stage_node.is_open .stage_state{background:#9d7137;color:#fff5d9;border:1px solid #d2ac6d;padding:4px;margin-top:auto}
+.stage_node.is_clear .stage_state{color:#b5ecbd}
+.lobby_nav{background:linear-gradient(#282c2e,#0e1419);border-top:2px solid #a88a58;gap:5px;box-shadow:0 -3px 15px #0007;padding-block:7px}
+.lobby_nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(#2e3438,#141c22);border:1px solid #545149;border-radius:3px;padding:5px 3px;color:#e4e0d5;font-size:var(--fs-body);line-height:1.35;box-shadow:inset 0 1px #fff1;min-width:0}
+.lobby_nav_icon{display:block;width:30px;height:30px;object-fit:cover;border:1px solid #8f7c5b;border-radius:3px}
+.lobby_nav [aria-current=page]{background:linear-gradient(#67472b,#2f2924);border-color:#f0c779;color:#fff0c9;box-shadow:inset 0 -3px #e8bd73,inset 0 1px #fff4}
+.lobby_factions button{background:linear-gradient(var(--facDark,#343532),#191e22);border:1px solid var(--fac,#9c845d);border-radius:3px;color:#fff1d8}
+.lobby_factions [aria-pressed=true]{background:var(--facDark,#343532);color:#fff;box-shadow:inset 0 -4px var(--fac,#e2bd72),inset 0 0 0 1px var(--fac,#e2bd72)}
+.lobby_hero{--rarity:#acb3b7;--rarity-ink:#383d42}
+.lobby_hero[data-grade="1"]{--rarity:#82c28c;--rarity-ink:#29472e}
+.lobby_hero[data-grade="2"]{--rarity:#7bbde9;--rarity-ink:#263e59}
+.lobby_hero[data-grade="3"]{--rarity:#c3a4f2;--rarity-ink:#4a3561}
+.lobby_hero[data-grade="4"]{--rarity:#f4cb78;--rarity-ink:#684923}
+.lobby_hero[data-grade="5"]{--rarity:#ff9b77;--rarity-ink:#743b32}
+.lobby_hero .portrait_btn{position:relative;overflow:hidden;padding:0 0 7px;gap:4px;background:linear-gradient(var(--rarity-ink),#15191e 80%);border:1px solid var(--rarity);border-radius:3px;box-shadow:inset 0 0 0 2px #0006,0 3px 7px #0006}
+.roster_portrait{display:block;position:relative;width:100%;aspect-ratio:4/4.4;overflow:hidden;border-bottom:1px solid var(--rarity)}
+.roster_portrait img{height:100%;width:100%;aspect-ratio:auto;object-fit:cover;object-position:center 23%}
+.roster_portrait:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px #0004;pointer-events:none}
+.roster_grade,.roster_faction{position:absolute;top:5px;left:5px;padding:2px 7px;background:#191d22eb;border:1px solid var(--rarity);color:var(--rarity);font-weight:850;font-size:var(--fs-label)}
+.roster_faction{left:auto;right:5px;color:var(--fac,#fff);border-color:var(--fac,#fff)}
+.portrait_btn strong{color:#fff3dc}.portrait_btn small{color:#e1d7c5;padding-inline:4px}
+.lobby_hero>button:not(.portrait_btn){background:#242b2e;border-color:#827252;border-radius:3px}
+.lobby_hero [aria-pressed=true]{background:#77562f;color:#fff2cc;border-color:#d9b876}
+.summon_banner{background:linear-gradient(0deg,#0d151d,transparent),url("../../image/background/hero-card-landscape.webp") center/cover;border:1px solid #b69a69;align-items:end;padding:8px;gap:5px}
+.summon_banner img{border:1px solid #ad8f57;aspect-ratio:3/4;object-fit:cover;box-shadow:0 3px 9px #0007}
+.summon_banner img:nth-child(2){width:34%;transform:translateY(-4px)}
+.rank_card{background:linear-gradient(#231c16aa,#10171cef),url("../../image/background/hero-card-landscape.webp") center/cover;border-color:#b69a69}
+.rates div,.recipe_list li{background:#22282d;border-color:#736147}
+#login{background:linear-gradient(0deg,#0c1218 12%,#141c2444 83%),url("../../image/background/hero-card-landscape.webp") center/cover}
+.login_content{gap:16px;justify-content:center}
+.login_art{border:0;border-radius:0;aspect-ratio:1.22;mask-image:linear-gradient(#000 70%,transparent);background:none}
+.login_art img{border:0}.login_art img+img{border-left:1px solid #b4996599}
+.login_title h1{font-weight:850!important;color:#ffebc0!important;text-shadow:0 3px 4px #000}
+.login_title small{color:#e8d4ad}
+#login .login_actions p{color:#e6dfd1}
+#battleHeader,#strip,main>nav,dialog .head{background:linear-gradient(#343638,#141b21);border-color:#b09360;color:#f5e6ce}
+#battleHeader button, #center,#zoom,.head button{background:linear-gradient(#35383a,#172027);border-color:#ad8f5e;border-radius:3px;color:#f7e5c6}
+main>nav button{background:#171e24;color:#e5dfd4;border-right:1px solid #474237}
+main>nav button.on{background:linear-gradient(#6a4c2d,#302821);box-shadow:inset 0 -3px #e8bd73;color:#ffe6b7}
+dialog:not(.hero_panel),#hero_skill_dialog{background:linear-gradient(145deg,#23292f,#11181e);border:1px solid #c1a16c;border-radius:4px;box-shadow:0 18px 45px #000b,inset 0 0 0 2px #352e22}
+#body .grid button,#body .codex button,#body .tabs button,#body .filters button,#body button.line{background:linear-gradient(#343b3e,#1b2227);border-color:#8b785b;border-radius:3px}
+#body .grid button.selected,#body .tabs button[aria-pressed=true],#body .filters button[aria-pressed=true]{background:#77562f;color:#fff4d8}
+#hero_skill_content .hero_skill_summary img{border:2px solid #b69a69;border-radius:4px}
+#hero_skill_content .hero_skill_effect{background:#10171d;border-top:1px solid #997d51;padding:12px}
+@media(max-width:25rem){.campaign_main{max-width:78%}.campaign_cta{min-width:5rem}.lobby_header .lobby_account{justify-content:space-between}}
+@media(max-width:21rem){.campaign_main{max-width:100%}.campaign_art{left:25%;opacity:.6}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Navigation never covers content on short or substantially enlarged layouts. */
+@media(max-height:34rem){
+  #lobby{overflow-y:auto}
+  .lobby_content{flex:1 0 auto;overflow:visible}
+  .lobby_nav{position:static;flex-shrink:0}
+}
+@media(max-width:18rem){
+  .campaign_main{max-width:100%}
+  .campaign_deploy .campaign_cta{flex:1 1 100%}
+}

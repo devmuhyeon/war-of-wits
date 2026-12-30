@@ -491,23 +491,23 @@ const lb=(cmd,content,cls='',attrs='')=>'<button type="button" data-lobby="'+cmd
 function lobbyPage(tab=lobbyTab){
  lobbyTab=tab;
  let html='<div class="lobby_header"><div><small>삼국지 ::</small><h1>군략쟁패</h1></div><div class="lobby_account">'+lb('profile','<span>'+esc(AUTH.prefs().name)+'</span><small>게스트</small>','profile_button')+'<div class="wallet"><small>소환석</small><strong>'+LP.gems+'</strong></div>'+lb('settings','설정')+'</div></div>';
- const tabs=[['story','스토리'],['pvp','PvP'],['rank','랭킹전'],['entry','엔트리'],['draw','장수뽑기'],['codex','도감'],['craft','불후 조합']];
+ const tabs=[['story','스토리','zone'],['pvp','PvP','hit'],['rank','랭킹전','guard'],['entry','엔트리','rally'],['draw','장수뽑기','magic'],['codex','도감','pass'],['craft','불후 조합','buff']];
  html+='<div class="lobby_content">';
  const factionTabs=()=>'<div class="lobby_factions">'+['촉','위','오','군'].map(f=>lb('fac '+f,f,'',factionAttr(f)+' aria-pressed="'+(campaignFaction===f)+'"')).join('')+'</div>';
  if(tab==='story'){
  html+=CAMPAIGN.render(campaignChapter,{lb,icon:Art.icon,cleared:LP.cleared});
  }else if(tab==='entry'||tab==='codex'){
  html+='<h2>'+(tab==='entry'?'엔트리 · 장수 편성':'장수 도감')+'</h2><p>'+(tab==='entry'?'선택 '+LP.deck.length+'/8 · 보유 장수만 편성 가능':'전체 '+heroes.length+'명 · 불후 '+PROG.exNames.length+'명')+'</p>'+factionTabs()+'<div class="lobby_heroes">';
- for(const h of heroes.filter(x=>x.a===campaignFaction)){const have=LP.cards[h.n]||0,ex=LP.ex[h.n],selected=LP.deck.includes(h.n);html+='<article class="lobby_hero" '+factionAttr(h.a)+'>'+lb('detail '+h.n,Art.icon(h.n,96)+'<strong>'+h.n+'</strong><small>'+PROG.grades[h.grade]+' '+PROG.codes[h.grade]+' · '+Math.min(5,have)+'성'+(ex?' · EX 보유':'')+'</small>','portrait_btn')+(tab==='entry'?lb('entry '+h.n,selected?'편성 해제':'편성','',('aria-pressed="'+selected+'" '+(!have&&!ex?'disabled':'')))+(ex&&have?lb('variant '+h.n,LP.variants[h.n]?'불후 사용 중':'영웅 사용 중'):''):'')+'</article>'}
+ for(const h of heroes.filter(x=>x.a===campaignFaction)){const have=LP.cards[h.n]||0,ex=LP.ex[h.n],selected=LP.deck.includes(h.n);html+='<article class="lobby_hero" data-grade="'+h.grade+'" '+factionAttr(h.a)+'>'+lb('detail '+h.n,'<span class="roster_portrait">'+Art.icon(h.n,160)+'<span class="roster_grade">'+PROG.codes[h.grade]+'</span><span class="roster_faction">'+h.a+'</span></span><strong>'+h.n+'</strong><small>'+PROG.grades[h.grade]+' · '+Math.min(5,have)+'성'+(ex?' · EX 보유':'')+'</small>','portrait_btn')+(tab==='entry'?lb('entry '+h.n,selected?'편성 해제':'편성','',('aria-pressed="'+selected+'" '+(!have&&!ex?'disabled':'')))+(ex&&have?lb('variant '+h.n,LP.variants[h.n]?'불후 사용 중':'영웅 사용 중'):''):'')+'</article>'}
  html+='</div>';
  }else if(tab==='draw'){
  html+='<h2>장수뽑기</h2><div class="summon_banner">'+Art.icon('유비',100)+Art.icon('조조',100)+Art.icon('주유',100)+'</div><p>소환석 100개로 장수 1명을 획득합니다. 중복은 로비 별을 올리는 데 사용합니다. 불후는 뽑기에서 나오지 않습니다.</p>'+lb('draw','1회 소환 · 100','primary',LP.gems<100?'disabled':'')+'<dl class="rates">'+['범부 38%','양장 30%','호걸 20%','명장 9%','영웅 3%'].map(z=>'<div>'+z+'</div>').join('')+'</dl><div id="draw_result" role="status"></div>';
  }else if(tab==='craft'){
- html+='<h2>불후 조합</h2><p>재료 장수의 로비 별 기준: 범부 1성, 양장 2성, 호걸 3성, 명장 4성, 영웅 5성. 조합은 해당 장수의 카드 수를 소비합니다.</p>'+factionTabs()+'<div class="lobby_heroes">'+PROG.exNames.filter(n=>H[n].a===campaignFaction).map(n=>'<article class="lobby_hero">'+lb('recipe '+n,Art.icon(n,96)+'<strong>[불후] '+n+'</strong><small>EX · '+(LP.ex[n]?'보유':'조합 확인')+'</small>','portrait_btn')+'</article>').join('')+'</div>';
+ html+='<h2>불후 조합</h2><p>재료 장수의 로비 별 기준: 범부 1성, 양장 2성, 호걸 3성, 명장 4성, 영웅 5성. 조합은 해당 장수의 카드 수를 소비합니다.</p>'+factionTabs()+'<div class="lobby_heroes">'+PROG.exNames.filter(n=>H[n].a===campaignFaction).map(n=>'<article class="lobby_hero" data-grade="5">'+lb('recipe '+n,Art.icon(n,160)+'<strong>[불후] '+n+'</strong><small>EX · '+(LP.ex[n]?'보유':'조합 확인')+'</small>','portrait_btn')+'</article>').join('')+'</div>';
  }else{
  html+='<h2>'+(tab==='rank'?'랭킹전':'일반 PvP')+'</h2>'+(tab==='rank'?'<div class="rank_card"><small>초기 ELO</small><strong>'+LP.elo+'</strong><p>실제 상대와 대전 후 변동</p></div>':'<div class="rank_card"><strong>실시간 PvP</strong><p>다른 유저와 자동전투</p></div>')+'<p>온라인 서버 연동 전입니다. 현재 다른 유저와 매칭하거나 ELO를 변경하지 않습니다.</p>'+lb('practice','AI 연습전 시작','primary');
  }
- html+='</div><div class="lobby_nav" aria-label="로비 메뉴">'+tabs.map(([k,n])=>lb('tab '+k,n,'', 'aria-current="'+(tab===k?'page':'false')+'"')).join('')+'</div>';
+ html+='</div><div class="lobby_nav" aria-label="로비 메뉴">'+tabs.map(([k,n,art])=>lb('tab '+k,'<img class="lobby_nav_icon" src="image/skill/'+art+'.png" alt=""><span>'+n+'</span>','', 'aria-current="'+(tab===k?'page':'false')+'"')).join('')+'</div>';
  $lobby.html(html);
 }
 function openLobby(){$('#login').prop('hidden',true);mode='lobby';go=false;stage=null;$('#battle_stage').prop('hidden',true);close();$battle.hide();$lobby.show().removeAttr('inert');lobbyPage();$lobby.find('h1').attr('tabindex','-1').trigger('focus');if(!LP.tutorial)showTutorial(0);}
