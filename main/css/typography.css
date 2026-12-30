@@ -51,32 +51,19 @@ small { font-size: var(--fs-caption); line-height: 1.4; }
 #body .tabs > button { flex: 1 1 4.25rem; }
 dialog .head h2, dialog.hero_panel .head h2, #hero_skill_dialog .head h2 { font-size: var(--fs-dialog); line-height: 1.3; }
 dialog .head button { flex: 0 0 44px; font-size: var(--fs-dialog); }
-#body .hero_detail .hero_heroart { min-height: 13rem; aspect-ratio: auto; display: flex; align-items: stretch; }
-#body .hero_detail .hero_identity { width: 48%; min-height: 0; padding: .625rem .5rem; min-width: 0; }
-#body .hero_detail .hero_name { font-size: var(--fs-hero); line-height: 1.2; }
-#body .hero_detail .hero_grade { font-size: var(--fs-caption); flex-wrap: wrap; padding: .22rem .55rem; max-width: 100%; }
-#body .hero_detail .hero_grade b { font-size: inherit; }
-#body .hero_detail .hero_role, #body .hero_detail .hero_hanja { font-size: var(--fs-label); }
-#body .hero_detail .hero_status { font-size: var(--fs-caption); }
-#body .hero_detail .hero_heroart .figure { height: 100%; width: 56%; max-width: 56%; object-fit: cover; object-position: center top; }
-#body .hero_detail[data-hero="제갈량"] .hero_heroart:before { background-size: auto 264.74%; background-position: left top; }
-#body .hero_detail:not([data-hero="제갈량"]) .hero_faction { font-size: var(--fs-dialog); width: 2.1rem; height: 3.75rem; }
-#body .hero_attribute_grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,7.5rem),1fr)); gap: .625rem; }
-#body .hero_stats dt,#body .hero_radar_values dt { font-size: var(--fs-label); white-space: normal; }
+/* Keep the approved card composition on ordinary mobile and desktop screens.
+   Only reflow its columns when the effective text width becomes very small. */
+#body .hero_detail { container-type: inline-size; }
+#body .hero_detail .hero_heroart { display: grid; grid-template-columns: minmax(0,57fr) minmax(0,43fr); }
+#body .hero_detail .hero_identity { grid-column: 2; width: auto; min-width: 0; min-height: 0; margin: 0; }
+#body .hero_detail .hero_grade { flex-wrap: wrap; max-width: 100%; }
+#body .hero_stats dt,#body .hero_radar_values dt { white-space: normal; }
 #body .hero_stats dd,#body .hero_radar_values dd { font-size: var(--fs-body); overflow-wrap: anywhere; }
-#body .hero_stats > div,#body .hero_radar_values > div { min-height: 0; flex-wrap: wrap; }
-#body .hero_radar_values { grid-template-columns: repeat(auto-fit,minmax(min(100%,3.5rem),1fr)); }
-#body .hero_radar_plot { width: min(100%,6rem); }
-#body .hero_minor { font-size: var(--fs-label); line-height: 1.5; }
-#body .hero_mini figcaption,#body .hero_stars small { font-size: var(--fs-caption); }
-#body .skill_list { grid-template-columns: repeat(auto-fit,minmax(min(100%,7.75rem),1fr)); gap: 0; }
-#body .skill_card { border-right: 1px solid #66616a; border-bottom: 1px solid #66616a; }
-#body .hero_skill_button { display: flex; flex-direction: column; align-items: center; gap: .375rem; padding: .5rem .375rem; }
-#body .hero_skill_button strong { font-size: var(--fs-body); line-height: 1.3; min-height: 0; overflow-wrap: anywhere; }
-#body .skill_label { align-items: center; max-width: 100%; }
-#body .skill_slot, #body .skill_type, #body .skill_state { font-size: var(--fs-caption); line-height: 1.4; }
-#body .skill_preview { font-size: var(--fs-body); line-height: 1.5; display: block; overflow: visible; -webkit-line-clamp: unset; overflow-wrap: anywhere; }
-#body .skill_cd { font-size: var(--fs-label); line-height: 1.4; margin-top: auto; }
+#body .hero_stats > div,#body .hero_radar_values > div { flex-wrap: wrap; }
+#body .skill_preview { overflow: visible; -webkit-line-clamp: unset; overflow-wrap: anywhere; }
+#body .skill_label { max-width: 100%; }
+#body .hero_skill_button strong { overflow-wrap: anywhere; }
+#body .skill_cd { margin-top: auto; }
 #body .hero_actions { flex-wrap: wrap; }
 #body .hero_actions .hero_back { font-size: var(--fs-body); flex: 1 1 9rem; }
 #hero_skill_content { font-size: var(--fs-body); line-height: 1.5; }
@@ -100,7 +87,6 @@ main > nav > button { flex: 1 1 3.5rem; font-size: var(--fs-body); }
 #battle_stage:not([hidden]) + #place { top: calc(12px + 2.8rem); }
 #plots span { max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 25rem) {
-  #body .hero_detail .hero_identity { width: 49%; }
   .lobby_header .lobby_account { flex-basis: 100%; justify-content: flex-start; }
   .lobby_header .wallet { margin-left: auto; }
 }
@@ -122,15 +108,43 @@ main > nav > button { flex: 1 1 3.5rem; font-size: var(--fs-body); }
 /* Reflow is based on available width in rem, including increased default text size. */
 #lobby { overflow-y: auto; }
 .lobby_content { min-height: 8rem; }
-#body .hero_detail { container-type: inline-size; }
-@container (max-width: 18rem) {
-  #body .hero_detail .hero_heroart { display: block; min-height: 0; padding-top: min(50cqw,9rem); }
+/* Reflow at increased text size; do not alter the standard-width card. */
+@container (max-width: 17rem) {
+  #body .hero_detail .hero_heroart { display: block; min-height: 0; aspect-ratio: auto; padding-top: min(56cqw,10rem); }
   #body .hero_detail .hero_identity { width: 100%; padding: .625rem; background: var(--grade-paper); }
-  #body .hero_detail .hero_heroart .figure { height: min(50cqw,9rem); width: 100%; max-width: 100%; object-fit: contain; object-position: center top; mask-image: none; }
-  #body .hero_detail[data-hero="제갈량"] .hero_heroart:before { background-size: auto calc(min(50cqw,9rem) * 2.6474); mask-image: none; }
+  #body .hero_detail .hero_heroart .figure { height: min(56cqw,10rem); width: 100%; max-width: 100%; object-fit: contain; object-position: center top; mask-image: none; }
+  #body .hero_detail[data-hero="제갈량"] .hero_heroart:before { background-size: auto calc(min(56cqw,10rem) * 2.6474); mask-image: none; }
   #body .hero_detail .hero_heroart:after { display: none; }
+  #body .hero_attribute_grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #body .hero_radar { grid-column: 1/-1; }
+  #body .hero_radar_values { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #body .skill_list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #body .hero_skill_button { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  #body .skill_label { align-items: center; }
+  #body .skill_card:nth-child(even) { border-right: 0; }
+}
+@container (max-width: 11rem) {
+  #body .hero_attribute_grid,#body .skill_list { grid-template-columns: minmax(0,1fr); }
+  #body .skill_card { border-right: 0; border-bottom: 1px solid #66616a; }
+  #body .hero_stats > div { justify-content: space-between; }
 }
 
+/* Modal dimensions are viewport-based, never scaled with text. Only the
+   content scrolls, leaving the title and close control accessible. */
+dialog, dialog.hero_panel, #hero_skill_dialog {
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  overflow: hidden;
+}
+dialog[open] { display: flex; flex-direction: column; }
+dialog > .head { position: static; flex: 0 0 auto; }
+dialog > #modal_timer { flex: 0 0 auto; }
+dialog > #body, dialog > #hero_skill_content {
+  flex: 1 1 auto; min-height: 0; min-width: 0; overflow-y: auto;
+  overscroll-behavior: contain;
+}
+dialog.hero_panel { width: min(calc(100% - 16px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)),680px); }
+#hero_skill_dialog { width: min(calc(100% - 16px),380px); }
 /* Preserve a usable battlefield when enlarged HUD and navigation need more space.
    Scroll the page vertically instead of shrinking the battlefield to zero. */
 main { overflow-x: hidden; overflow-y: auto; }

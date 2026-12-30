@@ -31,7 +31,13 @@
    assert(font('.skill_preview')>=16*scale-.1,tag+' skill description font');
    assert(font('.hero_stats dd')>=16*scale-.1,tag+' stat font');
    assert(visible('.hero_skill_button').length===4,tag+' skill slots');
-   click('.hero_skill_button');check('skill dialog','#hero_skill_dialog');assert(font('.hero_skill_effect')>=16*scale-.1,tag+' skill detail font');click('#hero_skill_close');close();
+   const columns=sel=>win.getComputedStyle(visible(sel)[0]).gridTemplateColumns.trim().split(/\s+/).length;
+   const bounded=sel=>{const el=visible(sel)[0];assert(el.getBoundingClientRect().height<=h-30,tag+' dialog viewport limit '+sel);};
+   bounded('dialog.hero_panel'); check('hero scrolling content','dialog.hero_panel > #body');
+   assert(win.getComputedStyle(visible('dialog.hero_panel > #body')[0]).overflowY==='auto',tag+' hero content scroll');
+   if(scale===1){assert(columns('.hero_attribute_grid')===3,tag+' original three-column attributes');assert(columns('.skill_list')===4,tag+' original four-column skills');}
+
+   click('.hero_skill_button');check('skill dialog','#hero_skill_dialog');bounded('#hero_skill_dialog');check('skill scrolling content','#hero_skill_content');assert(font('.hero_skill_effect')>=16*scale-.1,tag+' skill detail font');click('#hero_skill_close');close();
    click('[data-lobby="settings"]');check('settings','dialog[open]');close();
    click('[data-lobby="tab story"]');click('[data-lobby^="stage "]:enabled');check('stage preview','dialog[open]');close();
    click('[data-lobby="tab pvp"]');if(visible('[data-lobby="practice"]').length){click('[data-lobby="practice"]');await delay(60);check('battle hud','#battleHeader');check('battle menu','main > nav');check('battle strip','#strip');assert(visible('#field')[0].clientHeight>0,tag+' battle field visible');}
