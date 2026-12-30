@@ -53,8 +53,8 @@ dialog .head h2, dialog.hero_panel .head h2, #hero_skill_dialog .head h2 { font-
 dialog .head button { flex: 0 0 44px; font-size: var(--fs-dialog); }
 /* Keep the approved card composition on ordinary mobile and desktop screens.
    Only reflow its columns when the effective text width becomes very small. */
-#body .hero_detail { container-type: inline-size; }
-#body .hero_detail .hero_heroart { display: grid; grid-template-columns: minmax(0,57fr) minmax(0,43fr); }
+#body .hero_detail { container-type: inline-size; grid-template-columns: minmax(0,1fr); }
+#body .hero_detail .hero_heroart { width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0,57fr) minmax(0,43fr); }
 #body .hero_detail .hero_identity { grid-column: 2; width: auto; min-width: 0; min-height: 0; margin: 0; }
 #body .hero_detail .hero_grade { flex-wrap: wrap; max-width: 100%; }
 #body .hero_stats dt,#body .hero_radar_values dt { white-space: normal; }
