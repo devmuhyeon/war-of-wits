@@ -315,7 +315,7 @@ const factionAttr=a=>FACTION_COLORS[a]?'data-faction="'+a+'"':'';
 const factionBadge=a=>FACTION_COLORS[a]?'<span class="faction-badge" '+factionAttr(a)+'> '+a+' </span>':'';
 
 function modal(title,body,name=''){
- panel=name;$(dlg).toggleClass('hero_panel',name==='hero');$('#title').text(title);$('#body').html(body);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#close').trigger('focus')
+ panel=name;$('#title').text(title);$('#body').html(body);$(dlg).toggleClass('hero_panel',$('#body .hero_detail').length>0);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#close').trigger('focus')
 }
 function close(){dlg.close();panel='';let focus=document.activeElement?.dataset?.i;refresh();hud();if(focus!==undefined)$('#plots button').eq(+focus).trigger('focus')}
 function numbers(){
@@ -365,29 +365,55 @@ function inspect(n){let a=(H[n]||U[n])?.a;return '<div class="inspect" '+faction
 // The same read-only detail view is used by the deck and the codex.
 const skillTypes={escape:'은신·후퇴',wind:'풍향·범위 공격',hit:'공격',buff:'강화',save:'보호막',pass:'패시브',stun:'기절',aura:'범위 오라',dash:'돌진',fire:'장판',zone:'진법',heal:'치유',push:'진형 교란',pet:'소환',clean:'정화',rally:'집결'};
 function skillKey(k){if(k.typ==='escape')return 'dash';if(k.typ==='wind')return 'magic';return k.typ==='hit'&&k.mag?'magic':k.typ==='buff'&&k.q==='guard'?'guard':k.typ==='fire'&&!/화|불|염|연소/.test(k.name)?'magic':k.typ}
-function heroDetail(h,fromCodex=false){
- const active=fromCodex?null:leaders(0).find(a=>a.n===h.n);
- const star=active?active.star:0;
+let heroSkillSelection=[],heroSkillTrigger=null;
+function heroDetail(h,fromCodex=false,fromLobby=false){
+ const active=fromCodex?null:leaders(0).find(a=>a.n===h.n),star=active?active.star:0;
+ const copies=PROG.state.cards[h.n]||0,owned=h.grade===5?!!PROG.state.ex[h.n]:copies>0;
+ const rosterStars=h.grade===5?0:Math.min(5,copies);
  const statFields=[['체력','h'],['공격','p'],['마공','m'],['방어','d'],['마방','r'],['근골','b'],['책략','j'],['감각','z'],['내정','w']];
- const statsGrid='<dl class="hero_stats">'+statFields.map(([label,key])=>'<div><dt>'+label+'</dt><dd>'+h[key]+'</dd></div>').join('')+'</dl>';
- const cards=h.sk.map((k,i)=>{
-  const requirement=[1,2,3,1][i],slot=['기본','2성','3성','고유'][i],icon=SKILL_ICON_DATA[skillKey(k)]||SKILL_ICON_DATA[k.typ];
-  const state=star?(star>=requirement?'활성':'미해금'):'필드 '+requirement+'성';
-  const lock=star>0&&star<requirement;
-  return '<li class="skill_card'+(lock?' skill_locked':'')+'"><img class="skill_icon" width="48" height="48" alt="" src="'+icon+'"><div class="skill_content"><div class="skill_head"><strong><span class="skill_slot">'+slot+'</span>'+k.name+'</strong><span class="skill_cd">'+(k.sec?k.sec+'초':'상시')+'</span></div><div class="skill_meta"><span>'+skillTypes[k.typ]+'</span><span>'+state+'</span></div><p>'+k.msg+'</p></div></li>';
- }).join('');
- const role='<p class="hero_role">'+PROG.grades[h.grade]+' · '+h.role+(star?' · 필드 '+star+'성':fromCodex?'':' · 미출전')+'</p>';
- return '<div class="hero_detail" '+factionAttr(h.a)+'><div class="hero_heroart">'+Art.icon(h.n,320)+role+'</div>'+statsGrid+'<p class="hero_minor">사거리 '+h.g+'m · 공격 주기 '+h.c+'초'+(star?' · 기본 능력치 기준':'')+'</p><h3 class="skill_title">스킬 <small>자동 발동</small></h3><ul class="skill_list">'+cards+'</ul>'+button(fromCodex?'backArt':'backDeck',fromCodex?'도감 목록으로':'편성으로 돌아가기','hero_back')+'</div>';
+ const statList=fields=>'<dl class="hero_stats">'+fields.map(([label,key])=>'<div><dt>'+label+'</dt><dd>'+esc(h[key])+'</dd></div>').join('')+'</dl>';
+ const sprite=Art.sprite(h.n,0,0).toDataURL();
+ const radarFields=[['근골','b'],['책략','j'],['감각','z'],['내정','w']];
+ const vals=radarFields.map(([,key])=>Math.max(0,Math.min(100,Number(h[key]))));
+ const points='50% '+(50-vals[0]/2)+'%, '+(50+vals[1]/2)+'% 50%, 50% '+(50+vals[2]/2)+'%, '+(50-vals[3]/2)+'% 50%';
+ const radar='<div class="hero_radar"><div class="hero_radar_plot" aria-hidden="true"><span class="radar_ring ring_outer"></span><span class="radar_ring ring_middle"></span><span class="radar_ring ring_inner"></span><span class="radar_fill" style="clip-path:polygon('+points+')"></span></div><dl class="hero_radar_values">'+radarFields.map(([label,key])=>'<div><dt>'+label+'</dt><dd>'+esc(h[key])+'</dd></div>').join('')+'</dl></div>';
+ const slots=['고유','1스킬','2스킬','3스킬'];
+ heroSkillSelection=[3,0,1,2].map((index,i)=>{
+  const k=h.sk[index],requirement=[1,1,2,3][i],slot=slots[i];
+  return {k,slot,requirement,icon:SKILL_ICON_DATA[skillKey(k)]||SKILL_ICON_DATA[k.typ],state:star?(star>=requirement?'활성':'미해금'):'필드 '+requirement+'성',locked:star>0&&star<requirement};
+ });
+ const cards=heroSkillSelection.map(({k,slot,icon,state,locked},i)=>
+  '<li class="skill_card'+(locked?' skill_locked':'')+'"><button type="button" class="hero_skill_button" data-hero-skill="'+i+'" aria-haspopup="dialog" aria-label="'+esc(slot+' '+k.name+' 상세 효과, '+state)+'"><span class="skill_slot">'+slot+'</span><span class="skill_art"><img class="skill_icon" width="80" height="80" alt="" src="'+esc(icon)+'"></span><strong>'+esc(k.name)+'</strong><span class="skill_type">'+esc(skillTypes[k.typ]||k.typ)+'</span><span class="skill_preview" aria-hidden="true">'+esc(k.msg)+'</span><span class="skill_cd">'+(k.sec?k.sec+'초':'상시')+'</span><span class="skill_state">'+state+'</span></button></li>').join('');
+ const stars=rosterStars?'<span class="hero_stars" aria-label="로비 '+rosterStars+'성"><span aria-hidden="true">'+('★'.repeat(rosterStars))+'</span><small>로비 '+rosterStars+'성</small></span>':'';
+ const back=fromLobby?lb('heroReturn','목록으로','hero_back'):button(fromCodex?'backArt':'backDeck',fromCodex?'도감 목록으로':'편성으로 돌아가기','hero_back');
+ const switchVariant=fromLobby&&PROG.state.ex[h.n]?(h.grade===5?lb('detail '+h.n,'기본 장수 보기','hero_back'):lb('exDetail '+h.n,'불후 장수 보기','hero_back')):'';
+ return '<article class="hero_detail" '+factionAttr(h.a)+' data-grade="'+h.grade+'">'+
+  '<section class="hero_heroart" aria-label="장수 초상화">'+Art.icon(h.n,420)+
+  '<span class="hero_faction">'+esc(h.a)+'</span><div class="hero_identity"><div class="hero_grade"><b>'+esc(PROG.codes[h.grade])+'</b> '+esc(PROG.grades[h.grade])+'</div><h3 class="hero_name">'+esc(h.n)+'</h3><p class="hero_role">'+esc(h.role)+'</p><p class="hero_status">'+(fromCodex?(owned?'보유':'미보유'):(star?'전장 '+star+'성':'미출전'))+'</p></div></section>'+
+  '<section class="hero_attributes" aria-label="기본 능력치"><h3 class="hero_section_title">능력치 <small>기본 수치</small></h3><div class="hero_attribute_grid"><figure class="hero_mini"><div class="hero_mini_stage"><img width="96" height="96" src="'+sprite+'" alt="'+esc(h.n)+' 전투 미니어처"></div><figcaption>전투 모습'+stars+'</figcaption></figure>'+statList(statFields.slice(0,5))+radar+'</div><p class="hero_minor">사거리 '+esc(h.g)+'m <span>·</span> 공격 주기 '+Number(h.c).toFixed(2)+'초</p></section>'+
+  '<section class="hero_skills" aria-label="스킬"><h3 class="hero_section_title">스킬 <small>자동 발동</small></h3><ul class="skill_list">'+cards+'</ul></section>'+
+  '<div class="hero_actions">'+back+switchVariant+'</div></article>';
 }
+function showHeroSkill(index,trigger){
+ const skill=heroSkillSelection[index];if(!skill)return;
+ const {k,slot,icon,state}=skill,sd=$('#hero_skill_dialog')[0];
+ heroSkillTrigger=trigger;
+ $('#hero_skill_name').text(k.name);
+ $('#hero_skill_content').html('<div class="hero_skill_summary"><img width="76" height="76" alt="" src="'+esc(icon)+'"><div><p class="hero_skill_tags">'+slot+' · '+esc(skillTypes[k.typ]||k.typ)+'</p><p>재사용 대기시간 <b>'+(k.sec?k.sec+'초':'상시')+'</b></p><p>'+state+'</p></div></div><h3>스킬 효과</h3><p class="hero_skill_effect">'+esc(k.msg)+'</p>');
+ sd.showModal();$('#hero_skill_close').trigger('focus');
+}
+$('#body').on('click','[data-hero-skill]',function(){showHeroSkill(Number($(this).attr('data-hero-skill')),this)});
+$('#hero_skill_close').on('click',()=>$('#hero_skill_dialog')[0].close());
+$('#hero_skill_dialog').on('close',()=>{if(heroSkillTrigger&&document.contains(heroSkillTrigger))$(heroSkillTrigger).trigger('focus');heroSkillTrigger=null;});
 let heroFocus='';
 function showArt(n){
  focusName=n;let u=U[n],h=H[n];
- if(h){modal(n+' · '+h.a,heroDetail(h,true),'hero');return}
+ if(h){modal('장수 정보',heroDetail(h,true),'hero');return}
  let detail=u?'<p>'+F[u.f]+' · T'+u.t+' · '+u.a+'</p><p>'+u.e+'</p><p>'+stats(u)+'</p><p>'+u.b+' · '+u.cost+' 금 · '+u.k+'기 생산</p>':'<p>소환물 · 15초 유지</p>';
  modal(n,inspect(n)+detail+button('backArt','도감 목록으로'))
 }
 function hero(n){
- heroFocus=n;let h=PROG.state.ex[n]&&(PROG.state.variants[n]||!PROG.state.cards[n])&&mode==='story'?PROG.variant(n):H[n];modal(n+' · '+h.a,heroDetail(h),'hero')
+ heroFocus=n;let h=PROG.state.ex[n]&&(PROG.state.variants[n]||!PROG.state.cards[n])&&mode==='story'?PROG.variant(n):H[n];modal('장수 정보',heroDetail(h),'hero')
 }
 function result(timeout=false){const victory=forts.find(f=>f.team===1&&f.n==='본성').hp<=0;timeout=timeout||(!victory&&forts.find(f=>f.team===0&&f.n==='본성').hp>0&&time>=LIMIT);let reward='';if(!settled){settled=true;if(mode==='story'&&stage&&victory&&PROG.complete(stage))reward='<p class="reward">첫 승리 보상 · '+(stage.rewardCard?stage.rewardCard+' 명함 1장 · ':'')+'소환석 '+stage.reward+'</p>';}if(victory&&stage){const list=PROG.stages,nextStage=list[list.indexOf(stage)+1];if(nextStage)campaignChapter=nextStage.chapterIndex;}modal(victory?'승리 · 적 본성 함락':timeout?'시간 종료 · 무승부':'패배 · 아군 본성 함락','<p>'+wave+'차 웨이브 · '+fmt(time)+'초</p>'+reward+numbers()+(victory&&stage&&PROG.stages[PROG.stages.indexOf(stage)+1]?button('nextStage','다음 스테이지','gold'):'')+button('lobby','로비로 돌아가기','gold')+button('reset','다시 시작'))}
 function pause(){modal('작전 회의',button('close','게임으로 돌아가기','gold')+'<p>'+map.path+' 전장에서 적 본성을 파괴하세요. 요충지를 단독 점유하면 다음 점령까지 초당 3금을 얻습니다.</p><p>빈 부지를 눌러 건설하고 건물을 다시 눌러 진화하세요. ' + PREP + '초 준비 후 첫 웨이브가 나오며 이후 ' + WAVE + '초마다 자동 출격합니다. 병사 생존 한도는 진영별 '+map.cap+'기입니다.</p><p>경계지가 함락되면 잃은 진영에 '+RECOVERY.awards['경계지']+'금, 관문 함락 시 '+RECOVERY.awards['관문']+'금을 즉시 지급합니다.</p><p>궁병 → 창병 → 기병 → 궁병 순으로 강합니다. 창병 → 책사 → 기병은 약한 우세입니다. 책사는 밀집한 적에게 범위 피해를 줍니다.</p><p>영령각을 건설한 뒤 골드로 장수를 소환하세요. 중복은 승성하며 전사 후 재소환하면 1성입니다. 위패는 소환 횟수를 추가합니다.</p><p>화면을 밀거나 미니맵과 방향키로 이동합니다. 전장은 기본 2배입니다. 오른쪽 배율 버튼으로 1·2·3배를 전환하고 병사를 눌러 주변 병종을 확인하세요. 건설·장수·병력 메뉴를 열어도 시간은 흐릅니다. 작전 회의(일시 정지)에서만 전투를 멈출 수 있습니다.</p>'+button('restart','처음부터 다시 시작')+button('lobby','로비로 나가기'),'pause')}
@@ -431,7 +457,7 @@ const icons=['M2 11L12 3 22 11H2M5 12V21H19V12M10 21V15H14V21M3 21H21M6 5V3','M3
 icons.push('M2 4Q7 2 12 6Q17 2 22 4V20Q17 18 12 21Q7 18 2 20ZM12 6V21M5 9L9 10M15 10L19 9M5 13L9 14M15 14L19 13');
 $('nav').html(['생산','전장','병력','장수','도감'].map((n,i)=>'<button><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="1.8"><path d="'+icons[i]+'"/></svg>'+n+'</button>').join('')).on('click','button',function(){[home,track,()=>modal('실시간 병력','<div id="numbers">'+numbers()+'</div>','count'),deckView,codex][$(this).index()]();hud()});
 $('#action').on('click',()=>{if(over)return result();if(cam>=L-vh-2&&!closeUp)build(plots.indexOf(null));else home();hud()});
-$('#close').on('click',close);$('dialog').on('cancel',e=>{e.preventDefault();close()});
+$('#close').on('click',close);$(dlg).on('cancel',e=>{e.preventDefault();close()});
 $('#speed').on('click',function(){speed=speed==1?2:1;$(this).text(speed+'×').attr('aria-label','전투 속도 '+speed+'배')});$('#pause').on('click',pause);
 let drag=null,moved=false;
 $field.on('pointerdown',e=>{if($(e.target).closest('#mini,#center,#zoom').length)return;drag={y:e.clientY,x:e.clientX,ox:cx,c:cam};moved=false}).on('pointermove',e=>{if(!drag)return;if(Math.hypot(drag.y-e.clientY,drag.x-e.clientX)>6){moved=true;follow=false;if(closeUp)cx=clamp(drag.ox+(drag.x-e.clientX)/zoom,vw/2,Math.max(vw/2,384-vw/2));pan(drag.c+(drag.y-e.clientY)/zoom)}}).on('wheel',e=>{follow=false;pan(cam+e.originalEvent.deltaY)});
@@ -530,8 +556,9 @@ case 'launch':{const list=PROG.stages;if(!STORY.isUnlocked(list,+arg,LP.cleared)
 case 'practice':launch(null);break;
 case 'entry':if(LP.deck.includes(arg))LP.deck=LP.deck.filter(n=>n!==arg);else if(LP.deck.length<8&&(LP.cards[arg]||LP.ex[arg]))LP.deck.push(arg);else return toastLobby('최대 8명까지 편성할 수 있습니다.');PROG.save();lobbyPage();$lobby.find('[data-lobby="entry '+arg+'"]').trigger('focus');break;
 case 'variant':LP.variants[arg]=!LP.variants[arg];PROG.save();lobbyPage();$lobby.find('[data-lobby="variant '+arg+'"]').trigger('focus');break;
-case 'detail':lobbyModal(arg+' · '+H[arg].a,heroDetail(H[arg],true).replace(/<button class="hero_back".*?<\/button>/,'')+(LP.ex[arg]?lb('exDetail '+arg,'불후 능력치 및 스킬'):''));break;
-case 'exDetail':lobbyModal('[불후] '+arg,heroDetail(PROG.variant(arg),true).replace(/<button class="hero_back".*?<\/button>/,''));break;
+case 'detail':lobbyModal('장수 정보',heroDetail(H[arg],true,true));break;
+case 'exDetail':lobbyModal('장수 정보',heroDetail(PROG.variant(arg),true,true));break;
+case 'heroReturn':close();break;
 case 'draw':{const n=PROG.draw();lobbyPage();if(n){$('#draw_result').html(Art.icon(n,140)+'<strong>['+PROG.grades[PROG.rank[n]]+'] '+n+' 획득</strong><p>로비 '+Math.min(5,LP.cards[n])+'성</p>').attr('tabindex','-1').trigger('focus');}break;}
 case 'recipe':showRecipe(arg);break;
 case 'craftConfirm':lobbyModal('조합 확인','<p>표시된 재료 카드를 소비하여 [불후] '+arg+'를 제작합니다. 소비된 장수는 보유 수가 0이 되면 편성할 수 없습니다.</p>'+lb('craft '+arg,'확정','primary')+lb('recipe '+arg,'취소'));break;

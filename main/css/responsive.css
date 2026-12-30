@@ -105,12 +105,6 @@ dialog .head button { flex: 0 0 44px; min-height: 44px; }
 #body .tabs > button { flex: 1 1 0; min-width: 44px; }
 #body .codex { grid-template-columns: repeat(auto-fit, minmax(min(100%, 86px), 1fr)); }
 #body .grid > div { min-width: 0; }
-#body .hero_stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-#body .hero_stats > div { flex-wrap: wrap; }
-#body .hero_stats dd { overflow-wrap: anywhere; }
-#body .skill_card { grid-template-columns: 44px minmax(0, 1fr); }
-#body .skill_icon { width: 44px; height: 44px; }
-#body .skill_meta { flex-wrap: wrap; }
 #body .recipe_top { gap: 8px; }
 #body .recipe_top > img { max-width: 38%; height: auto; }
 #body .recipe_top > div { min-width: 0; overflow-wrap: anywhere; }
@@ -121,7 +115,6 @@ dialog .head button { flex: 0 0 44px; min-height: 44px; }
   #battleHeader { grid-template-columns: minmax(0, 1fr) minmax(42px, max-content) 44px 44px; }
   #battleHeader #wave { grid-column: 1 / -1; grid-row: 2; }
   #battleHeader #wave i { height: 3px; }
-  #body .hero_stats > div { display: grid; justify-items: start; }
   #body .grid > div > button:first-child img { width: 44px; height: 44px; }
   .lobby_heroes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
