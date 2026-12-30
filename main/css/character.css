@@ -123,3 +123,60 @@ dialog.hero_panel #body{padding:8px;background:linear-gradient(145deg,#202326,#0
  #body .hero_radar_values{gap:2px 3px}
  #body .hero_radar_values dt,#body .hero_radar_values dd{font-size:10px}
 }
+
+/* Final user reference – original artwork crop and ornamental corners, with live data. */
+dialog.hero_panel{width:min(calc(100% - 12px),680px);border:1px solid #807667;background:#191d23}
+dialog.hero_panel #body{padding:0;background:#1a1e24}
+#body .hero_detail{gap:0;border:1px solid #a1967d;box-shadow:inset 0 0 0 2px #282a2d}
+#body .hero_heroart{aspect-ratio:2.52;min-height:174px;border:0;border-bottom:2px solid #c0b18c;background:radial-gradient(ellipse at 75% 15%,var(--grade-paper),#939aa6 65%,#404b59 100%)}
+#body .hero_heroart:after{background:linear-gradient(90deg,transparent 45%,var(--grade-paper) 98%);opacity:.20}
+#body .hero_heroart .figure{left:0;bottom:-23%;width:64%;height:140%;object-position:left center;mask-image:linear-gradient(90deg,#000 0%,#000 67%,transparent 100%)}
+#body .hero_detail[data-hero="제갈량"] .hero_heroart .figure{opacity:0}
+#body .hero_detail[data-hero="제갈량"] .hero_heroart:before{content:"";position:absolute;z-index:-2;inset:0;background:url("../../image/background/hero-card-reference.webp") no-repeat 0 0;background-size:auto 264.74%;mask-image:linear-gradient(90deg,#000 0%,#000 50%,transparent 62%)}
+#body .hero_detail[data-hero="제갈량"] .hero_faction{clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+#body .hero_identity{width:42%;margin-left:auto;padding:9px 8px;gap:5px;align-items:flex-start;justify-content:center;text-shadow:0 1px 1px #eceff255}
+#body .hero_grade{font-size:13px;background:#303640e8;color:#fff5df;clip-path:polygon(7% 0,90% 3%,100% 22%,94% 100%,9% 95%,0 76%);padding:4px 14px}
+#body .hero_name{font-size:clamp(27px,8vw,48px);font-weight:900;color:#101318;letter-spacing:-.06em;line-height:1.1;margin:0}
+#body .hero_hanja{font-family:inherit;font-size:clamp(13px,3.5vw,20px);font-weight:650;margin:0;color:#252b34;letter-spacing:.08em}
+#body .hero_role{background:#25303cbd;color:#fff1d7;padding:5px 7px;font-size:12px;line-height:1.35;text-shadow:none;max-width:none}
+#body .hero_status{color:#202833;font-size:11px}
+#body .hero_ornate{position:relative;border:2px solid #a99e83;box-shadow:inset 0 0 0 2px #14181d,inset 0 0 0 3px #625e53;background:radial-gradient(ellipse at 10% 40%,#333944,#171c25 63%,#242831);padding:15px 12px 12px}
+#body .hero_ornate:before,#body .hero_ornate:after,#body .hero_corner{content:"";position:absolute;z-index:2;width:30px;height:30px;background-image:url("../../image/background/hero-card-reference.webp");background-repeat:no-repeat;background-size:612.5px 642px;pointer-events:none}
+#body .hero_ornate:before{top:-2px;left:-2px;background-position:0 -242px}
+#body .hero_ornate:after{top:-2px;right:-2px;background-position:-582.5px -242px}
+#body .hero_corner.bottom_left{bottom:-2px;left:-2px;background-position:0 -577px}
+#body .hero_corner.bottom_right{bottom:-2px;right:-2px;background-position:-582.5px -577px}
+#body .hero_section_title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;border:0}
+#body .hero_attribute_grid{grid-template-columns:minmax(74px,1.05fr) minmax(0,1.12fr) minmax(0,1fr);gap:9px;align-items:center}
+#body .hero_mini img{width:min(100%,120px);height:auto}
+#body .hero_mini_stage:before{height:18px;bottom:8px;border:1px solid #9299a4;box-shadow:0 5px 0 #111620}
+#body .hero_stats{border:1px solid #72727a;box-shadow:inset 0 0 0 1px #373b41;padding:2px 6px}
+#body .hero_stats>div{min-height:25px;border-color:#55545c;gap:4px}
+#body .hero_stats>div:last-child{border:0}
+#body .hero_stats dt{font-size:clamp(11px,2.8vw,16px);color:#eae6db}
+#body .hero_stats dd{font-size:clamp(13px,3vw,18px);color:#fff5e2}
+#body .hero_radar_plot{width:min(100%,94px)}
+#body .hero_radar_values dt{font-size:11px}
+#body .hero_minor{padding-top:6px;margin-top:6px}
+#body .hero_skills{padding:14px 9px 13px}
+#body .skill_list{gap:3px}
+#body .skill_card{border-right:1px solid #66616a}
+#body .hero_skill_button{padding:4px 5px;gap:6px}
+#body .skill_label{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+#body .skill_art{width:min(100%,74px);max-width:none}
+#body .skill_slot{display:block;background:#454950;clip-path:polygon(9% 0,91% 0,100% 22%,100% 78%,91% 100%,9% 100%,0 78%,0 22%);font-size:12px;padding:3px 7px;color:#fff0d6}
+#body .hero_skill_button strong{font-size:clamp(12px,3vw,16px);min-height:2.6em}
+#body .skill_preview{display:block;overflow:visible;min-height:0;font-size:clamp(11px,2.8vw,14px);line-height:1.45;border-top:1px solid #706c64;padding-top:6px;color:#f0e9dc}
+#body .skill_cd{font-size:12px;min-width:0;width:100%;border:1px solid #96928b;clip-path:polygon(8% 0,92% 0,100% 20%,100% 80%,92% 100%,8% 100%,0 80%,0 20%);background:#20252d;padding:4px 3px}
+#body .hero_actions{padding:6px 10px}
+@media(min-width:560px){
+ #body .hero_heroart{min-height:218px}
+ #body .hero_skill_button{display:grid;grid-template-columns:40% minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;justify-items:stretch;text-align:left;align-items:start}
+ #body .skill_art{grid-column:1;grid-row:1 / 3;align-self:center}
+ #body .skill_label{align-items:flex-start;grid-column:2;grid-row:1}
+ #body .skill_type{grid-column:2;grid-row:2}
+ #body .hero_skill_button strong{min-height:0;place-items:start;line-height:1.2}
+ #body .skill_preview,#body .skill_cd,#body .skill_state{grid-column:1/-1}
+ #body .skill_cd,#body .skill_state{text-align:center}
+}
+@media(max-width:360px){#body .hero_heroart{min-height:158px}#body .hero_identity{padding:6px}#body .hero_ornate{padding:12px 7px 9px}#body .hero_attribute_grid{gap:5px;grid-template-columns:minmax(60px,.9fr) minmax(0,1.15fr) minmax(0,1fr)}#body .hero_stats{padding:1px 3px}#body .hero_skill_button{padding:4px 2px}#body .skill_slot{font-size:10px}}
