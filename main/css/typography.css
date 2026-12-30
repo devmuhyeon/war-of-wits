@@ -1,0 +1,132 @@
+/* Shared typography. Keep the browser's default font size and use rem throughout. */
+:root {
+  --fs-caption: .8125rem; /* 13px */
+  --fs-label: .875rem; /* 14px */
+  --fs-body: 1rem; /* 16px */
+  --fs-card: 1.125rem; /* 18px */
+  --fs-heading: 1.25rem; /* 20px */
+  --fs-dialog: 1.5rem; /* 24px */
+  --fs-hero: 1.875rem; /* 30px */
+  --fs-h1: 2rem; /* 32px */
+}
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+body { font-size: var(--fs-body); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+h1,h2,h3 { line-height: 1.3; }
+button,input,select,textarea { font-size: var(--fs-body); line-height: 1.4; }
+button { white-space: normal; overflow-wrap: anywhere; }
+small { font-size: var(--fs-caption); line-height: 1.4; }
+#login .login_title h1, .lobby_header h1 { font-size: var(--fs-h1); }
+#login .login_content { min-height: 100%; height: auto; }
+#login .login_actions p { font-size: var(--fs-label); line-height: 1.5; }
+.lobby_header { flex-wrap: wrap; gap: .5rem; }
+.lobby_header > div:first-child { flex: 1 1 9rem; }
+.lobby_header .lobby_account { flex: 1 1 12rem; min-width: 0; justify-content: flex-end; }
+.lobby_account .profile_button { max-width: 100%; flex: 0 1 auto; }
+.lobby_account .profile_button small { font-size: var(--fs-caption); }
+.wallet { min-width: 0; flex-shrink: 1; }
+.lobby_content { padding: .75rem clamp(8px, 3vw, 20px) 1rem; }
+.lobby_content p, .chapter_guide, .stage_rules p, .stage_rules li { font-size: var(--fs-body); }
+.lobby_nav { grid-template-columns: repeat(auto-fit,minmax(min(100%,4.25rem),1fr)); gap: 4px; }
+.lobby_nav button, .lobby_factions button, .chapter_picker > button, .lobby_section_head button { font-size: var(--fs-body); }
+.lobby_factions { grid-template-columns: repeat(auto-fit,minmax(min(100%,3.75rem),1fr)); }
+.lobby_heroes { grid-template-columns: repeat(auto-fill,minmax(min(100%,7rem),1fr)); }
+.portrait_btn strong, .stage_name strong, .stage_node > strong, .chapter_button strong { font-size: var(--fs-card); line-height: 1.3; }
+.portrait_btn small, .stage_node .stage_unlock, .stage_node .stage_state, .stage_node .stage_opponent { font-size: var(--fs-caption); line-height: 1.5; }
+.chapter_picker { flex-wrap: wrap; align-items: stretch; }
+.chapter_selector { flex: 1 1 100%; order: -1; }
+.chapter_picker > button { flex: 1 1 min(40%,6rem); }
+.chapter_selector select { font-size: var(--fs-body); }
+.stage_board { grid-template-columns: repeat(auto-fit,minmax(min(100%,8.5rem),1fr)); }
+.chapter_select, .stage_rules ul, .rates { grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); }
+.stage_card, .stage_node { min-width: 0; height: auto; }
+.stage_card { flex-wrap: wrap; }
+.stage_name { flex: 1 1 7rem; }
+.stage_state { min-width: 0; }
+.recipe_list b, #body .line b { white-space: normal; overflow-wrap: anywhere; }
+#body .line { flex-wrap: wrap; }
+#body .filters { grid-template-columns: repeat(auto-fit,minmax(min(100%,4.25rem),1fr)); }
+#body .grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); }
+#body .grid > div > button:first-child { flex-wrap: wrap; }
+#body .codex { grid-template-columns: repeat(auto-fit,minmax(min(100%,6rem),1fr)); }
+#body .tabs > button { flex: 1 1 4.25rem; }
+dialog .head h2, dialog.hero_panel .head h2, #hero_skill_dialog .head h2 { font-size: var(--fs-dialog); line-height: 1.3; }
+dialog .head button { flex: 0 0 44px; font-size: var(--fs-dialog); }
+#body .hero_detail .hero_heroart { min-height: 13rem; aspect-ratio: auto; display: flex; align-items: stretch; }
+#body .hero_detail .hero_identity { width: 48%; min-height: 0; padding: .625rem .5rem; min-width: 0; }
+#body .hero_detail .hero_name { font-size: var(--fs-hero); line-height: 1.2; }
+#body .hero_detail .hero_grade { font-size: var(--fs-caption); flex-wrap: wrap; padding: .22rem .55rem; max-width: 100%; }
+#body .hero_detail .hero_grade b { font-size: inherit; }
+#body .hero_detail .hero_role, #body .hero_detail .hero_hanja { font-size: var(--fs-label); }
+#body .hero_detail .hero_status { font-size: var(--fs-caption); }
+#body .hero_detail .hero_heroart .figure { height: 100%; width: 56%; max-width: 56%; object-fit: cover; object-position: center top; }
+#body .hero_detail[data-hero="제갈량"] .hero_heroart:before { background-size: auto 264.74%; background-position: left top; }
+#body .hero_detail:not([data-hero="제갈량"]) .hero_faction { font-size: var(--fs-dialog); width: 2.1rem; height: 3.75rem; }
+#body .hero_attribute_grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,7.5rem),1fr)); gap: .625rem; }
+#body .hero_stats dt,#body .hero_radar_values dt { font-size: var(--fs-label); white-space: normal; }
+#body .hero_stats dd,#body .hero_radar_values dd { font-size: var(--fs-body); overflow-wrap: anywhere; }
+#body .hero_stats > div,#body .hero_radar_values > div { min-height: 0; flex-wrap: wrap; }
+#body .hero_radar_values { grid-template-columns: repeat(auto-fit,minmax(min(100%,3.5rem),1fr)); }
+#body .hero_radar_plot { width: min(100%,6rem); }
+#body .hero_minor { font-size: var(--fs-label); line-height: 1.5; }
+#body .hero_mini figcaption,#body .hero_stars small { font-size: var(--fs-caption); }
+#body .skill_list { grid-template-columns: repeat(auto-fit,minmax(min(100%,7.75rem),1fr)); gap: 0; }
+#body .skill_card { border-right: 1px solid #66616a; border-bottom: 1px solid #66616a; }
+#body .hero_skill_button { display: flex; flex-direction: column; align-items: center; gap: .375rem; padding: .5rem .375rem; }
+#body .hero_skill_button strong { font-size: var(--fs-body); line-height: 1.3; min-height: 0; overflow-wrap: anywhere; }
+#body .skill_label { align-items: center; max-width: 100%; }
+#body .skill_slot, #body .skill_type, #body .skill_state { font-size: var(--fs-caption); line-height: 1.4; }
+#body .skill_preview { font-size: var(--fs-body); line-height: 1.5; display: block; overflow: visible; -webkit-line-clamp: unset; overflow-wrap: anywhere; }
+#body .skill_cd { font-size: var(--fs-label); line-height: 1.4; margin-top: auto; }
+#body .hero_actions { flex-wrap: wrap; }
+#body .hero_actions .hero_back { font-size: var(--fs-body); flex: 1 1 9rem; }
+#hero_skill_content { font-size: var(--fs-body); line-height: 1.5; }
+#hero_skill_content .hero_skill_summary { flex-wrap: wrap; }
+#hero_skill_content .hero_skill_summary > div { flex: 1 1 8rem; min-width: 0; }
+#hero_skill_content h3 { font-size: var(--fs-heading); }
+#battleHeader { grid-template-columns: repeat(auto-fit,minmax(min(100%,3.5rem),1fr)); gap: 4px; }
+#battleHeader > div:first-child { grid-template-columns: 22px minmax(0,1fr); grid-column: span 2; }
+#battleHeader #wave { grid-column: span 2; grid-row: auto; line-height: 1.4; font-size: var(--fs-label); }
+#battleHeader #wind { font-size: var(--fs-caption); white-space: normal; }
+#gold { font-size: var(--fs-heading); }
+#income { font-size: var(--fs-caption); }
+#speed,#pause { width: 100%; min-width: 0; height: auto; }
+#strip { flex-wrap: wrap; font-size: var(--fs-body); }
+#strip > span { flex: 1 1 8rem; }
+main > nav { flex-wrap: wrap; }
+main > nav > button { flex: 1 1 3.5rem; font-size: var(--fs-body); }
+#center,#zoom { font-size: var(--fs-label); width: max(48px,3rem); padding-inline: 0; }
+#place,#battle_stage,#plots span { font-size: var(--fs-caption); line-height: 1.3; }
+#place,#battle_stage { max-width: calc(100% - max(65px,4rem)); }
+#battle_stage:not([hidden]) + #place { top: calc(12px + 2.8rem); }
+#plots span { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 25rem) {
+  #body .hero_detail .hero_identity { width: 49%; }
+  .lobby_header .lobby_account { flex-basis: 100%; justify-content: flex-start; }
+  .lobby_header .wallet { margin-left: auto; }
+}
+@media (max-width: 40em) {
+  #battleHeader > div:first-child { grid-column: span 1; }
+  #battleHeader #wave { grid-column: span 2; }
+}
+@media (max-width: 22em) {
+  #battleHeader { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  #battleHeader #wave { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-height: 34rem) {
+  /* Keep menu reachable on very short screens rather than squeezing the type. */
+  #lobby { overflow-y: auto; }
+  .lobby_content { flex: 1 0 auto; overflow: visible; }
+  .lobby_nav { position: sticky; bottom: 0; z-index: 3; }
+}
+
+/* Reflow is based on available width in rem, including increased default text size. */
+#lobby { overflow-y: auto; }
+.lobby_content { min-height: 8rem; }
+#body .hero_detail { container-type: inline-size; }
+@container (max-width: 18rem) {
+  #body .hero_detail .hero_heroart { display: block; min-height: 0; padding-top: min(50cqw,9rem); }
+  #body .hero_detail .hero_identity { width: 100%; padding: .625rem; background: var(--grade-paper); }
+  #body .hero_detail .hero_heroart .figure { height: min(50cqw,9rem); width: 100%; max-width: 100%; object-fit: contain; object-position: center top; mask-image: none; }
+  #body .hero_detail[data-hero="제갈량"] .hero_heroart:before { background-size: auto calc(min(50cqw,9rem) * 2.6474); mask-image: none; }
+  #body .hero_detail .hero_heroart:after { display: none; }
+}

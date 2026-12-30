@@ -1,0 +1,46 @@
+(($)=>{
+ 'use strict';
+ const sizes=[[320,568,1],[375,667,1],[390,844,1],[768,1024,1],[1366,900,1],[320,568,2],[390,844,2],[768,1024,2]];
+ const delay=ms=>new Promise(r=>setTimeout(r,ms));
+ let count=0,errors=0;
+ const log=(s)=>$('#results').append(document.createTextNode(s+'\n'));
+ function assert(ok,msg){count++;if(!ok){errors++;log('FAIL '+msg);}}
+ async function runCase(w,h,scale){
+  const tag=w+'×'+h+' / '+scale*100+'%';
+  const $frame=$('<iframe>',{title:tag,width:w,height:h,src:'../index.html?v=type-20261230&qa='+Date.now()}).appendTo('#frames');
+  await new Promise((resolve,reject)=>{$frame.one('load',resolve);setTimeout(()=>reject(new Error('frame load timeout')),15000);});
+  const frame=$frame[0],doc=frame.contentDocument,win=frame.contentWindow,$d=$(doc);
+  try{
+   await doc.fonts.ready; doc.documentElement.style.fontSize=scale*100+'%';
+   const visible=sel=>$d.find(sel).filter(':visible');
+   const click=sel=>{const $el=visible(sel).first();if(!$el.length)throw Error('missing '+sel);$el[0].click();};
+   const font=sel=>parseFloat(win.getComputedStyle(visible(sel)[0]).fontSize);
+   const check=(label,sel)=>{
+    const $el=visible(sel).first();assert($el.length>0,tag+' '+label+' missing');
+    if($el.length){let el=$el[0];assert(el.scrollWidth<=el.clientWidth+2,tag+' '+label+' horizontal overflow '+el.scrollWidth+'/'+el.clientWidth);}
+   };
+   const close=()=>{if(visible('#close').length)click('#close');};
+   if(visible('#login').length){check('login','#login');assert(font('.login_title h1')>=32*scale-0.1,tag+' login title');click('#guest_login');}
+   close(); await delay(60);
+   for(const tab of ['story','entry','draw','craft','rank','pvp','codex']){
+    click('[data-lobby="tab '+tab+'"]');check(tab+' header','.lobby_header');check(tab+' content','.lobby_content');check(tab+' nav','.lobby_nav');
+   }
+   click('[data-lobby="fac 촉"]');click('[data-lobby="detail 조운"]');await delay(50);
+   check('hero modal','dialog.hero_panel');check('hero card','.hero_detail');check('hero attributes','.hero_attribute_grid');check('skills','.skill_list');
+   assert(font('.hero_name')>=30*scale-.1,tag+' hero name font');
+   assert(font('.skill_preview')>=16*scale-.1,tag+' skill description font');
+   assert(font('.hero_stats dd')>=16*scale-.1,tag+' stat font');
+   assert(visible('.hero_skill_button').length===4,tag+' skill slots');
+   click('.hero_skill_button');check('skill dialog','#hero_skill_dialog');assert(font('.hero_skill_effect')>=16*scale-.1,tag+' skill detail font');click('#hero_skill_close');close();
+   click('[data-lobby="settings"]');check('settings','dialog[open]');close();
+   click('[data-lobby="tab story"]');click('[data-lobby^="stage "]:enabled');check('stage preview','dialog[open]');close();
+   click('[data-lobby="tab pvp"]');if(visible('[data-lobby="practice"]').length){click('[data-lobby="practice"]');await delay(60);check('battle hud','#battleHeader');check('battle menu','main > nav');check('battle strip','#strip');assert(visible('#field')[0].clientHeight>0,tag+' battle field visible');}
+   log(tag+' 완료');
+  } finally {$frame.remove();}
+ }
+ $('#run').on('click',async function(){
+  $(this).prop('disabled',true);$('#results').empty();count=errors=0;
+  for(const [w,h,s] of sizes){$('#status').text(w+'×'+h+' / '+s*100+'% 검증 중');try{await runCase(w,h,s);}catch(e){errors++;log('FAIL '+w+'×'+h+' / '+s*100+'%: '+e.message);$('#frames').empty();}}
+  $('#status').text('완료: '+count+'개 검사, '+errors+'개 실패');$(this).prop('disabled',false);
+ });
+})(jQuery);

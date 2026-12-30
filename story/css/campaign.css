@@ -11,20 +11,20 @@
 .chapter_select { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; margin: 12px 0 18px; }
 .chapter_button { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; padding: 9px; min-width: 0; background: #172d38; border: 1px solid #637775; }
 .chapter_button[aria-pressed="true"] { border: 2px solid #f1ce88; background: #394139; padding: 8px; }
-.chapter_button strong { font-size: 14px; overflow-wrap: anywhere; }
-.chapter_index { color: #edcc91; font-size: 11px; }
-.chapter_button small { font-size: 11px; }
+.chapter_button strong { font-size:var(--fs-card); overflow-wrap: anywhere; }
+.chapter_index { color: #edcc91; font-size:var(--fs-caption); }
+.chapter_button small { font-size:var(--fs-caption); }
 .stage_section .lobby_section_head { margin: 0 0 10px; }
-.stage_section .lobby_section_head h2 { font-size: clamp(17px, 4.5vw, 21px); overflow-wrap: anywhere; }
+.stage_section .lobby_section_head h2 { font-size:var(--fs-dialog); overflow-wrap: anywhere; }
 .stage_board { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; }
 .stage_board > li { min-width: 0; }
 .stage_node { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 5px; width: 100%; height: 100%; min-width: 0; padding: 7px; background: #1a303c; border: 1px solid #647b78; border-radius: 7px; text-align: left; }
-.stage_node .stage_number { color: #f0d9a6; font-size: 13px; font-weight: 800; }
+.stage_node .stage_number { color: #f0d9a6; font-size:var(--fs-caption); font-weight: 800; }
 .stage_portrait { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 4px; background: #17262d; }
 .stage_portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.stage_node > strong { color: #fff2d3; font-size: 13px; line-height: 1.25; overflow-wrap: anywhere; }
-.stage_opponent { font-size: 12px; color: #cedbd7; margin-bottom: 1px; }
-.stage_node .stage_state { display: block; font-size: 12px; text-align: center; border-top: 1px solid #5b6d67; margin-top: auto; padding: 5px 0 0; color: #e9ded0; }
+.stage_node > strong { color: #fff2d3; font-size:var(--fs-card); line-height: 1.25; overflow-wrap: anywhere; }
+.stage_opponent { font-size:var(--fs-caption); color: #cedbd7; margin-bottom: 1px; }
+.stage_node .stage_state { display: block; font-size:var(--fs-caption); text-align: center; border-top: 1px solid #5b6d67; margin-top: auto; padding: 5px 0 0; color: #e9ded0; }
 .stage_node.is_open { border-color: #f6d282; background: #2e413d; box-shadow: inset 0 0 0 1px #f6d282; }
 .stage_node.is_open .stage_state { color: #ffe3a2; }
 .stage_node.is_clear .stage_state { color: #a3e4b8; }
@@ -33,29 +33,29 @@
 .stage_node.is_locked .stage_state { color: #b8c5ca; }
 .stage_node:disabled { opacity: 1; }
 .stage_details { display: grid; gap: 8px; }
-.stage_details .stage_summary { display: flex; flex-wrap: wrap; gap: 5px 10px; font-size: 13px; color: #e6dec5; }
+.stage_details .stage_summary { display: flex; flex-wrap: wrap; gap: 5px 10px; font-size:var(--fs-label); color: #e6dec5; }
 .stage_details p { margin: 0 0 5px; }
-#battle_stage { position: absolute; top: 12px; left: 7px; max-width: calc(100% - 65px); padding: 5px 9px; background: #0c2124ed; color: #f5d7a0; border: 1px solid #d2ae6a; border-radius: 4px; font-size: 12px; pointer-events: none; }
+#battle_stage { position: absolute; top: 12px; left: 7px; max-width: calc(100% - 65px); padding: 5px 9px; background: #0c2124ed; color: #f5d7a0; border: 1px solid #d2ae6a; border-radius: 4px; font-size:var(--fs-label); pointer-events: none; }
 #battle_stage:not([hidden]) + #place { top: 47px; }
-#modal_timer { padding: 5px 12px; background: #3a4233; color: #ffedbf; text-align: center; font-size: 13px; }
+#modal_timer { padding: 5px 12px; background: #3a4233; color: #ffedbf; text-align: center; font-size:var(--fs-label); }
 @media(max-width: 340px) { .stage_board { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(min-width: 600px) { .chapter_select { grid-template-columns: repeat(4,minmax(0,1fr)); } .stage_board { grid-template-columns: repeat(4,minmax(0,1fr)); } }
 @media(min-width: 960px) { .stage_board { grid-template-columns: repeat(6,minmax(0,1fr)); } }
 
 .chapter_picker{display:flex;align-items:end;gap:6px;margin:12px 0 18px}
-.chapter_picker>button{flex:0 0 auto;min-height:44px;padding:4px 8px;font-size:12px}
+.chapter_picker>button{flex:0 0 auto;min-height:44px;padding:4px 8px;font-size:var(--fs-body)}
 .chapter_selector{flex:1;min-width:0;display:grid;gap:4px}
-.chapter_selector>span{font-size:12px;color:#daebdf}
+.chapter_selector>span{font-size:var(--fs-label);color:#daebdf}
 .chapter_selector select{width:100%;min-width:0;min-height:44px;font:inherit;background:#172d38;color:#fff2d3;border:1px solid #899d93;border-radius:5px;padding:6px}
 .stage_board .stage_node{min-height:100px}
-.stage_node .stage_opponent{font-size:11px}
-.chapter_guide{margin:5px 0 10px;color:#d6e7dd;font-size:13px}
+.stage_node .stage_opponent{font-size:var(--fs-caption)}
+.chapter_guide{margin:5px 0 10px;color:#d6e7dd;font-size:var(--fs-body)}
 .stage_rules{display:grid;gap:8px}
 .stage_rules ul{padding:0;margin:4px 0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.stage_rules li{display:flex;align-items:center;min-width:0;gap:5px;font-size:13px}
+.stage_rules li{display:flex;align-items:center;min-width:0;gap:5px;font-size:var(--fs-body)}
 .stage_rules li img{flex-shrink:0;max-width:34px;height:auto}
-.stage_rules h3{font-size:14px;margin:4px 0;color:#ffe0a0}
-.stage_rules p{font-size:13px;margin:0}
-@media(max-width:340px){.chapter_picker>button{padding-inline:4px;font-size:11px}}
+.stage_rules h3{font-size:var(--fs-heading);margin:4px 0;color:#ffe0a0}
+.stage_rules p{font-size:var(--fs-body);margin:0}
+@media(max-width:340px){.chapter_picker>button{padding-inline:4px;font-size:var(--fs-body)}}
 
-.stage_node .stage_unlock{color:#fff0bf;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.stage_node .stage_unlock{color:#fff0bf;font-size:var(--fs-caption);line-height:1.35;overflow-wrap:anywhere}

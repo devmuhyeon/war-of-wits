@@ -1,16 +1,16 @@
 #body .codex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #body .codex button{padding:6px 0;display:flex;flex-direction:column;align-items:center;background:radial-gradient(ellipse at 50% 45%,#466065,#182d36 76%);border-color:#7a745a}
 #body .codex .figure{width:88%;height:auto}
-#body .codex b{font-size:14px}
-#body .codex small{font-size:12px}
+#body .codex b{font-size:var(--fs-card)}
+#body .codex small{font-size:var(--fs-caption)}
 #body .inspect{background:radial-gradient(ellipse,#47696d,#122630 75%);text-align:center;border-radius:8px;margin-bottom:12px;border:1px solid #7d7558;padding:14px}
 #body .inspect img{display:block;margin:auto}
 #body .filters{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-#body .filters button{padding:4px;font-size:14px}
+#body .filters button{padding:4px;font-size:var(--fs-body)}
 #body .filters button[aria-pressed=true]{background:#ffe09c;color:#10252b}
 #body .unitEntry{display:flex;gap:6px;align-items:center}
 #body .unitEntry img{flex:none}
-#zoom{position:absolute;top:215px;right:9px;font-size:12px;width:48px;background:#10242bf0}
+#zoom{position:absolute;top:215px;right:9px;font-size:var(--fs-body);width:48px;background:#10242bf0}
 #zoom[aria-pressed=true]{color:#ffda8b}
 @media(max-height:700px){#zoom{top:168px}}
 
@@ -37,5 +37,5 @@ nav .on,.on{background:#263a42;box-shadow:inset 0 -3px #facc74}
 #body .tabs [data-faction][aria-pressed="true"],#body .filters [data-faction][aria-pressed="true"]{background:var(--facDark);color:#fff;box-shadow:inset 0 -3px var(--fac)}
 #body .codex [data-faction],#body .grid button[data-faction],#body .inspect[data-faction]{border-color:var(--fac);box-shadow:inset 0 3px var(--fac)}
 #body .grid button[data-faction].selected{background:var(--facDark)}
-.faction-badge{display:inline-block;font-size:11px;font-weight:800;line-height:1.45;color:var(--fac);border:1px solid var(--fac);border-radius:4px;padding:0 3px;margin:0 5px 0 0;white-space:nowrap}
+.faction-badge{display:inline-block;font-size:var(--fs-caption);font-weight:800;line-height:1.45;color:var(--fac);border:1px solid var(--fac);border-radius:4px;padding:0 3px;margin:0 5px 0 0;white-space:nowrap}
 
