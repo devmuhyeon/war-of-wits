@@ -1,0 +1,78 @@
+/* Mobile grid: shared 4/8px spacing, 16px page gutters and readable content.
+   Layout follows available container width, including user text enlargement. */
+:root {
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --touch-size: 48px;
+  --page-gutter: 16px;
+}
+.lobby_header,.lobby_content { padding-inline: var(--page-gutter); }
+.lobby_heroes,.stage_board,.stage_list,.chapter_select,.rates,
+#body .grid,#body .codex,#body .filters { gap: var(--space-sm); }
+.lobby_nav { gap: var(--space-sm); padding: var(--space-sm) var(--page-gutter); }
+.lobby_nav button,.lobby_factions button,.chapter_picker > button,.chapter_selector select,
+.lobby_hero > button,.stage_node,#body .tabs > button,#body .grid button,
+#body .codex button,#body .filters button,#body .hero_back,main > nav > button {
+  min-height: var(--touch-size);
+}
+/* At most four columns on a phone; more columns only when there is room. */
+.lobby_nav { grid-template-columns: repeat(auto-fit,minmax(min(100%,max(4.25rem,calc((100% - 24px)/4))),1fr)); }
+.lobby_factions { gap: var(--space-sm); grid-template-columns: repeat(auto-fit,minmax(min(100%,max(3.5rem,calc((100% - 24px)/4))),1fr)); }
+.lobby_heroes { grid-template-columns: repeat(auto-fill,minmax(min(100%,7rem),1fr)); }
+.portrait_btn { gap: var(--space-xs); padding: var(--space-sm); }
+.stage_board { grid-template-columns: repeat(auto-fit,minmax(min(100%,max(8.25rem,calc((100% - 8px)/2))),1fr)); }
+.stage_node { padding: var(--space-md); gap: var(--space-xs); }
+.chapter_select,.rates { grid-template-columns: repeat(auto-fit,minmax(min(100%,8.5rem),1fr)); }
+#body .grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); }
+#body .codex { grid-template-columns: repeat(auto-fit,minmax(min(100%,6.5rem),1fr)); }
+#body .grid > div > button:first-child { justify-content: center; gap: var(--space-sm); }
+#body .grid > div > button:first-child img { max-width: 100%; }
+#body .tabs { gap: var(--space-sm); }
+#body .hero_ornate { padding: var(--space-md); }
+#body .hero_attribute_grid { gap: var(--space-md); }
+#body .hero_stats > div { padding: var(--space-xs); }
+#body .hero_stats dd,#body .hero_radar_values dd { font-size: var(--fs-body); }
+#body .hero_radar_values { gap: var(--space-xs) var(--space-sm); }
+#body .hero_mini img { width: min(100%,120px); }
+#body .skill_list { gap: var(--space-sm); }
+#body .skill_card { border: 1px solid #66616a; }
+#body .hero_skill_button { padding: var(--space-sm); gap: var(--space-sm); }
+#body .skill_art { width: min(100%,4rem); }
+#body .skill_label { gap: var(--space-xs); }
+#body .skill_preview { line-height: 1.5; }
+#body .skill_cd { padding: var(--space-xs); }
+/* Phone cards: two readable skill columns, with the chosen four-slot order.
+   The portrait composition remains unchanged, as do the decorative assets. */
+@container (max-width: 35rem) {
+  #body .skill_list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #body .hero_skill_button { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  #body .hero_skill_button strong { min-height: 0; }
+  #body .skill_label { align-items: center; }
+  #body .skill_card:nth-child(even) { border-right: 1px solid #66616a; }
+}
+@container (max-width: 23rem) {
+  #body .hero_attribute_grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #body .hero_radar { grid-column: 1/-1; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); align-items: center; gap: var(--space-md); }
+  #body .hero_radar_values { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@container (max-width: 15rem) {
+  #body .hero_radar { grid-template-columns: minmax(0,1fr); }
+  #body .hero_radar_values { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@container (max-width: 11rem) {
+  #body .hero_attribute_grid,#body .skill_list { grid-template-columns: minmax(0,1fr); }
+  #body .hero_radar_values { grid-template-columns: minmax(0,1fr); }
+  #body .skill_card { border-right: 1px solid #66616a; }
+}
+@media (min-width: 600px) {
+  .lobby_content,.lobby_header { padding-inline: var(--space-xl); }
+  .lobby_nav { grid-template-columns: repeat(auto-fit,minmax(min(100%,4.5rem),1fr)); }
+  .stage_board { grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); }
+  .lobby_heroes { grid-template-columns: repeat(auto-fill,minmax(min(100%,8rem),1fr)); }
+}
+@media (max-width: 359px) {
+  :root { --page-gutter: 12px; }
+}

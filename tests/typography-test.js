@@ -1,6 +1,6 @@
 (($)=>{
  'use strict';
- const sizes=[[320,568,1],[375,667,1],[390,844,1],[768,1024,1],[1366,900,1],[320,568,2],[390,844,2],[768,1024,2]];
+ const sizes=[[320,568,1],[360,800,1],[375,667,1],[390,844,1],[430,932,1],[600,960,1],[768,1024,1],[1366,900,1],[320,568,2],[390,844,2],[768,1024,2]];
  const delay=ms=>new Promise(r=>setTimeout(r,ms));
  let count=0,errors=0;
  const log=(s)=>$('#results').append(document.createTextNode(s+'\n'));
@@ -35,7 +35,11 @@
    const bounded=sel=>{const el=visible(sel)[0];assert(el.getBoundingClientRect().height<=h-30,tag+' dialog viewport limit '+sel);};
    bounded('dialog.hero_panel'); check('hero scrolling content','dialog.hero_panel > #body');
    assert(win.getComputedStyle(visible('dialog.hero_panel > #body')[0]).overflowY==='auto',tag+' hero content scroll');
-   if(scale===1){assert(columns('.hero_attribute_grid')===3,tag+' original three-column attributes');assert(columns('.skill_list')===4,tag+' original four-column skills');}
+   const available=visible('.hero_detail')[0].clientWidth/(16*scale);
+   assert(columns('.hero_attribute_grid')===(available<=11?1:available<=23?2:3),tag+' responsive attribute columns');
+   assert(columns('.skill_list')===(available<=11?1:available<=35?2:4),tag+' responsive skill columns');
+   const target=visible('.hero_skill_button')[0].getBoundingClientRect();
+   assert(target.width>=44&&target.height>=48,tag+' skill touch target');
 
    click('.hero_skill_button');check('skill dialog','#hero_skill_dialog');bounded('#hero_skill_dialog');check('skill scrolling content','#hero_skill_content');assert(font('.hero_skill_effect')>=16*scale-.1,tag+' skill detail font');click('#hero_skill_close');close();
    click('[data-lobby="settings"]');check('settings','dialog[open]');close();
