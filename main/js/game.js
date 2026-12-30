@@ -17,7 +17,7 @@ const random=()=>((rng=rng*16807%2147483647)/2147483647),R=n=>fmt(random()*n),re
 function oval(x,y,w,h,c){C.fillStyle=c;C.beginPath();C.ellipse(x,y,w,h,0,0,7);C.fill()}
 function poly(c,...a){C.fillStyle=c;C.beginPath();for(let i=0;i<a.length;i+=2)C.lineTo(a[i],a[i+1]);C.closePath();C.fill()}
 function line(x,y,a,b,c,w=1){C.strokeStyle=c;C.lineWidth=w;C.beginPath();C.moveTo(x,y);C.lineTo(a,b);C.stroke()}
-function label(t,x,y,col='#fff2c5',size=13){if(level>1)size=Math.max(7,size*1.35/level);C.font='700 '+size+'px "Pretendard Variable", Pretendard, sans-serif';C.textAlign='center';C.lineWidth=level>1?1.8:3;C.strokeStyle='#142223';C.strokeText(t,x,y);C.fillStyle=col;C.fillText(t,x,y)}
+function label(t,x,y,col='#fff2c5',size=13){if(level>1)size=Math.max(7,size*1.35/level);C.font='700 '+size+'px "Pretendard GOV Variable", "Pretendard GOV", sans-serif';C.textAlign='center';C.lineWidth=level>1?1.8:3;C.strokeStyle='#142223';C.strokeText(t,x,y);C.fillStyle=col;C.fillText(t,x,y)}
 function tree(x,y,k){
  C.save();C.translate(x,y);C.scale(k,k);
  oval(2,1,15,6,'#173e3080');rect(-3,-17,6,18,'#503d27');rect(-2,-13,2,13,'#947040');
