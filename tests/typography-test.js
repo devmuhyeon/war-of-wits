@@ -24,6 +24,14 @@
    close(); await delay(60);
    for(const tab of ['story','entry','draw','craft','rank','pvp','codex']){
     click('[data-lobby="tab '+tab+'"]');check(tab+' header','.lobby_header');check(tab+' content','.lobby_content');check(tab+' nav','.lobby_nav');
+    check(tab+' primary navigation','.lobby_nav_primary');check(tab+' secondary navigation','.lobby_nav_secondary');
+    assert(visible('.lobby_nav [aria-current="page"]').length===1,tag+' '+tab+' active menu');
+    if(tab==='story'){
+     assert(visible('.story_beat').length===5,tag+' five story beats');
+     assert(visible('.story_beat .stage_node').length===20,tag+' twenty stages');
+     check('chapter selector','.chapter_picker');check('story route','.story_route');
+    }
+    if(tab==='codex'||tab==='entry'||tab==='craft'){check(tab+' hero cards','.lobby_heroes');assert(visible('.roster_portrait .roster_name').length>0,tag+' '+tab+' portrait name');}
    }
    click('[data-lobby="fac 촉"]');click('[data-lobby="detail 조운"]');await delay(50);
    check('hero modal','dialog.hero_panel');check('hero card','.hero_detail');check('hero attributes','.hero_attribute_grid');check('skills','.skill_list');

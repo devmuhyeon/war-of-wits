@@ -1,0 +1,86 @@
+/* War of Wits: illustrated campaign route, compact game navigation and collectible cards. */
+#lobby{--ui-gold:#dec28c;--ui-edge:#9d8257;--ui-dark:#12181e;--ui-ink:#20262b}
+.lobby_content{padding-block:12px 20px}
+.lobby_header h1{width:fit-content;max-width:100%;text-shadow:0 2px #000,0 0 15px #c3903844}
+.lobby_header .lobby_account{gap:8px}
+.lobby_header .wallet{display:grid;align-content:center;min-height:44px;padding:3px 12px}
+.lobby_nav{display:grid;grid-template-columns:minmax(0,1fr);padding:0;gap:0;border-top:2px solid var(--ui-edge);background:#11181e}
+.lobby_nav_primary,.lobby_nav_secondary{display:grid;gap:0;min-width:0}
+.lobby_nav_primary{grid-template-columns:repeat(auto-fit,minmax(min(100%,4.25rem),1fr));background:linear-gradient(#32383d,#141c23)}
+.lobby_nav_secondary{grid-template-columns:repeat(auto-fit,minmax(min(100%,5.25rem),1fr));background:#192027;border-bottom:1px solid #766143}
+.lobby_nav button{min-width:0;border:0;border-right:1px solid #66543a;border-radius:0;box-shadow:none;padding:5px 2px;line-height:1.25;background:none;min-height:48px}
+.lobby_nav button:last-child{border-right:0}
+.lobby_nav_secondary button{flex-direction:row;gap:5px}
+.lobby_nav_secondary .lobby_nav_icon{width:23px;height:23px;border:none}
+.lobby_nav_primary button{min-height:67px;gap:4px;padding:7px 2px}
+.lobby_nav_primary .lobby_nav_icon{width:34px;height:34px;border-color:#a39472;box-shadow:0 2px 4px #0008}
+.lobby_nav [aria-current=page]{color:#fff2ce;background:linear-gradient(#62462d,#352b22);box-shadow:inset 0 3px #e8bd73}
+@media(min-width:48rem){
+ .lobby_nav{grid-template-columns:minmax(0,3fr) minmax(0,4fr)}
+ .lobby_nav_secondary{border-bottom:0;border-right:1px solid var(--ui-edge)}
+}
+@media(max-height:34rem){.lobby_nav{position:static}}
+/* The story banner's portrait is intentionally decorative; text remains live. */
+.campaign_overview{min-height:258px;border:1px solid #c3a56e;border-radius:4px;padding:18px 14px 14px;box-shadow:0 0 0 2px #181c22,inset 0 0 0 2px #211a12,0 6px 14px #0009}
+.campaign_art{inset:0 0 0 28%}
+.campaign_art img{object-position:center 19%}
+.campaign_main{max-width:74%;padding-top:4px}
+.campaign_main h2{font-size:var(--fs-h1);text-shadow:0 3px 5px #000;line-height:1.16}
+.campaign_main small.campaign_total{font-size:var(--fs-caption);margin-top:8px;color:#dcd7c9}
+.campaign_progress{height:8px;background:#0b1118;border-color:#a38657}
+.campaign_deploy{margin-top:18px;gap:10px}
+.campaign_deploy .campaign_cta{min-height:54px;box-shadow:inset 0 0 0 2px #81522480,0 4px #5e3d23;color:#21160a}
+.chapter_picker{display:grid;grid-template-columns:minmax(44px,3rem) minmax(0,1fr) minmax(44px,3rem);align-items:end;gap:8px;margin:14px 0 20px}
+.chapter_picker>button{font-size:var(--fs-h1);min-height:48px;padding:0;line-height:1}
+.chapter_picker>button:disabled{opacity:.45}
+.chapter_picker .chapter_selector{order:0;min-width:0}
+.chapter_selector select{min-height:48px;border-color:#a99266}
+.stage_section .lobby_section_head{padding:0 0 9px;margin-bottom:12px;align-items:center}
+.stage_section .lobby_section_head h2{font-size:var(--fs-heading)}
+.story_route{display:grid;gap:16px}
+.story_beat{position:relative;padding:0 0 0 10px;border-left:2px solid #91774e;min-width:0}
+.story_beat:before{content:"";position:absolute;left:-6px;top:13px;width:10px;height:10px;transform:rotate(45deg);border:1px solid #e7c991;background:#3e3326}
+.beat_heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:7px 10px;background:linear-gradient(90deg,#5a4932,#20262b 86%);border-top:1px solid #b89a64;margin-bottom:8px}
+.beat_heading h3{font-size:var(--fs-card);line-height:1.35;color:#f9e7c4;margin:0}
+.beat_completion{font-size:var(--fs-label);color:#e4d4b7;font-weight:700}
+.story_beat .stage_board{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8rem,calc((100% - 8px)/2))),1fr));gap:8px}
+.story_beat .stage_node{min-height:132px;gap:6px;padding:9px;position:relative;border-radius:3px;isolation:isolate;background:linear-gradient(145deg,#333b3e,#161c22);text-align:left}
+.story_beat .stage_node_top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+.story_beat .stage_node .stage_number{font-size:var(--fs-card);font-weight:850}
+.story_beat .stage_node .stage_state{margin:0;border:1px solid #8a826e;padding:2px 5px;background:#161d22;color:#e6ddca;font-size:var(--fs-caption);line-height:1.25}
+.story_beat .stage_node.is_open{border-color:#f0ca84;background:linear-gradient(145deg,#66442d,#22292d);box-shadow:inset 0 0 0 1px #dcb666,0 3px 6px #0007}
+.story_beat .stage_node.is_open .stage_state{color:#21160b;background:#e6bd74;border-color:#f9dfac}
+.story_beat .stage_node.is_clear .stage_state{background:#214437;color:#dcf1d9;border-color:#7eac8d}
+.story_beat .stage_node.is_locked{background:linear-gradient(145deg,#272e32,#181d21)}
+.story_beat .stage_node.is_final{border-color:#b49a70}
+.story_beat .stage_node .stage_emblem{width:60%;inset:30px 0 auto auto;opacity:.6;mask-image:linear-gradient(90deg,transparent,#000 56%)}
+.story_beat .stage_node.is_locked .stage_emblem{opacity:.32}
+.story_beat .stage_node>strong{font-size:var(--fs-body);min-height:0;line-height:1.4;margin:3px 0;color:#fff2d7}
+.story_beat .stage_node .stage_reward{font-size:var(--fs-caption);color:#e7c994;margin-top:auto;text-shadow:0 1px #000}
+.story_beat .stage_unlock{color:#e7ddc9;font-size:var(--fs-caption);line-height:1.4}
+@media(min-width:48rem){.story_beat .stage_board{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8rem,calc((100% - 24px)/4))),1fr))}}
+@media(max-width:20rem){.campaign_main{max-width:100%}.campaign_art{opacity:.64}}
+@media(max-width:15rem){.chapter_picker{grid-template-columns:repeat(2,minmax(0,1fr))}.chapter_picker .chapter_selector{grid-column:1/-1;grid-row:1}}
+/* Portraits become the card surface, not small thumbnails. Name is real text. */
+.lobby_heroes{gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,6.75rem),1fr))}
+.lobby_hero .portrait_btn{padding:0;gap:0;border:1px solid var(--rarity);background:#171c23;box-shadow:0 3px 7px #0009,inset 0 0 0 1px var(--rarity);border-radius:3px}
+.roster_portrait{display:grid;position:relative;isolation:isolate;align-content:end;aspect-ratio:3/4;min-height:7rem;width:100%;padding:2.1rem 5px 7px;border-bottom:1px solid var(--rarity);overflow:hidden;background:var(--rarity-ink)}
+.roster_portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 19%;z-index:-2}
+.roster_portrait:after{inset:0;background:linear-gradient(0deg,#11171ff5 1%,#11171fa8 18%,transparent 49%);box-shadow:inset 0 0 0 2px #0004;z-index:-1}
+.roster_portrait .roster_name{display:block;color:#fff3d6;text-shadow:0 2px 3px #000;font-size:var(--fs-card);line-height:1.25;overflow-wrap:anywhere}
+.roster_grade,.roster_faction{z-index:1;top:5px;padding:3px 6px;line-height:1.1;max-width:48%;overflow-wrap:anywhere}
+.roster_meta{padding:6px 4px;min-height:2rem;display:grid;place-content:center;line-height:1.4;color:#e7ddc9;width:100%;text-align:center}
+.lobby_hero[data-grade="5"] .roster_meta{color:#ffd6a7}
+.lobby_hero>button:not(.portrait_btn){min-height:48px}
+@media(min-width:48rem){.lobby_heroes{grid-template-columns:repeat(auto-fill,minmax(min(100%,9rem),1fr))}}
+/* Readable skill inspection: substantial art, category, cooldown and separate effect area. */
+#hero_skill_content{padding:15px;background:radial-gradient(ellipse at 20% 0%,#39434a,#111820 75%)}
+#hero_skill_content .hero_skill_summary{padding:12px;gap:12px;align-items:start;border:1px solid #a98d5c;background:linear-gradient(135deg,#40443e,#1b2329);box-shadow:inset 0 0 0 2px #1a2026}
+#hero_skill_content .hero_skill_summary img{width:min(100%,88px);height:auto;aspect-ratio:1;align-self:start;box-shadow:0 3px 8px #0008}
+#hero_skill_content .hero_skill_summary>div{min-width:0;flex:1 1 7rem}
+#hero_skill_content .hero_skill_tags{font-size:var(--fs-body);font-weight:750;color:#ffe2a9}
+#hero_skill_content .hero_skill_cooldown{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;border-top:1px solid #ab936655;padding-top:8px}
+#hero_skill_content .hero_skill_cooldown b{font-size:var(--fs-heading);color:#ffdf93}
+#hero_skill_content .hero_skill_availability{font-size:var(--fs-label);color:#e4e4d8}
+#hero_skill_content h3{border-bottom:1px solid #9e8258;padding:12px 0 7px;margin-bottom:0}
+#hero_skill_content .hero_skill_effect{font-size:var(--fs-body);line-height:1.65;padding:14px 12px;background:#161d24;border:1px solid #6c5e47;margin-top:8px}
