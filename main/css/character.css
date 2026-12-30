@@ -194,9 +194,9 @@ dialog.hero_panel #body{padding:0;background:#1a1e24}
   opacity:.62;
 }
 #body .hero_detail .hero_heroart .figure{
-  width:64%;height:120%;left:0;right:auto;top:0;bottom:auto;
-  object-fit:contain;object-position:left top;
-  mask-image:linear-gradient(90deg,#000 0%,#000 65%,transparent 99%);
+  width:auto;max-width:64%;height:120%;left:0;right:auto;top:0;bottom:auto;
+  object-fit:cover;object-position:left top;
+  mask-image:linear-gradient(90deg,#000 0%,#000 74%,transparent 100%);
 }
 #body .hero_detail:not([data-hero="제갈량"]) .hero_faction{
   color:#f7edda;background:var(--facDark,#3a3430);border-color:#c2af87;
