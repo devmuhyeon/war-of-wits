@@ -180,3 +180,43 @@ dialog.hero_panel #body{padding:0;background:#1a1e24}
  #body .skill_cd,#body .skill_state{text-align:center}
 }
 @media(max-width:360px){#body .hero_heroart{min-height:158px}#body .hero_identity{padding:6px}#body .hero_ornate{padding:12px 7px 9px}#body .hero_attribute_grid{gap:5px;grid-template-columns:minmax(60px,.9fr) minmax(0,1.15fr) minmax(0,1fr)}#body .hero_stats{padding:1px 3px}#body .hero_skill_button{padding:4px 2px}#body .skill_slot{font-size:10px}}
+
+/* All hero portraits use the approved illustrated banner composition. */
+#body .hero_detail .hero_heroart{
+  background-color:#102b37;
+  background-image:linear-gradient(90deg,transparent 47%,var(--grade-paper) 145%),url("../../image/background/hero-card-landscape.webp");
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center;
+}
+#body .hero_detail .hero_heroart:after{
+  background:linear-gradient(90deg,transparent 48%,var(--grade-paper) 73%,var(--grade-paper) 100%);
+  opacity:.62;
+}
+#body .hero_detail .hero_heroart .figure{
+  width:64%;height:120%;left:0;right:auto;top:0;bottom:auto;
+  object-fit:contain;object-position:left top;
+  mask-image:linear-gradient(90deg,#000 0%,#000 65%,transparent 99%);
+}
+#body .hero_detail:not([data-hero="제갈량"]) .hero_faction{
+  color:#f7edda;background:var(--facDark,#3a3430);border-color:#c2af87;
+  box-shadow:inset 0 0 0 2px #1a2025,inset 0 0 0 3px #a39472;
+  width:clamp(30px,8vw,48px);height:clamp(57px,15vw,84px);
+  font-size:clamp(23px,6.5vw,34px);font-family:serif;line-height:1;
+}
+#body .hero_detail .hero_identity{
+  width:43%;padding-right:10px;
+}
+#body .hero_detail .hero_grade{
+  background:var(--grade-dark);border:1px solid var(--grade);color:#fff8e8;
+}
+#body .hero_detail .hero_hanja{color:#20252d;line-height:1.25}
+#body .hero_detail .hero_name{overflow-wrap:anywhere}
+#body .hero_detail .hero_role{line-height:1.45}
+#body .hero_detail[data-grade="5"] .hero_grade{
+  background:#71382e;border-color:#e7b765;color:#fff2cb;
+}
+#body .hero_detail[data-hero="제갈량"] .hero_heroart .figure{opacity:0}
+@media(max-width:360px){
+  #body .hero_detail .hero_identity{padding-right:6px}
+}
