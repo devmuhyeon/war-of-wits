@@ -64,3 +64,12 @@ main{height:100vh;height:100dvh;min-height:0;background:#11181e}
  #body .hero_detail .hero_heroart{aspect-ratio:auto}
  #body .hero_detail .skill_art{width:min(100%,45px)}
 }
+
+/* Brand mark: preserve its aspect ratio and keep the compact header on one line. */
+.game_logo{display:block;max-width:100%;height:auto;object-fit:contain}
+.lobby_header.compact_header{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.05fr) 48px}
+.lobby_header.compact_header .lobby_logo{width:100%;min-width:0;max-width:150px;margin:0;line-height:0}
+.lobby_logo .game_logo{width:100%;height:auto}
+.login_title h1{display:flex;justify-content:center;margin:0 auto 12px;max-width:340px;width:100%}
+.login_title .game_logo{width:100%;height:auto}
+@media(min-width:600px){.lobby_header.compact_header{grid-template-columns:minmax(0,1fr) minmax(0,11rem) minmax(0,9rem) 48px}}
