@@ -41,13 +41,8 @@ const CHAPTER_HEROES={
 };
 // Length includes both production fields (410 world units each).
 function battlefield(ch=0,number=0){
- const small=ch===1&&number<17, border=ch===1||ch>=2&&ch<6;
- const length=ch===0?2400:small?1400:border?1840:ch<16?2400:ch<31?2800:3200;
- const size=ch===0?'표준':small?'소규모':border?'중규모':ch<16?'대규모':ch<31?'광역':'대군단';
- const cap=ch===0?180:small?60:border?100:ch<16?140:180;
- const defenses=ch===0?[{name:'관문',at:.52,hp:6500}]:small?[]:border?[{name:'경계지',at:.52,hp:3500}]:[{name:'경계지',at:.30,hp:3500},{name:'관문',at:.65,hp:6500}];
- const path=['본진',...defenses.slice().reverse().map(d=>d.name),'요충지',...defenses.map(d=>d.name),'본진'].join(' – ');
- return {length,size,cap,defenses,path};
+ const defenses=ch===1&&number<17?[]:[ch===0||ch<6?{name:'목책',hp:3500}:ch<16?{name:'나무요새벽',hp:6500}:{name:'돌성벽',hp:10000}];
+ return {length:HEX.L,size:'7×30 육각',cap:21,defenses,path:['주군',...defenses.map(d=>d.name),'중앙 전투지역',...defenses.map(d=>d.name),'주군'].join(' – ')};
 }
 function createStages(roster,codes,rank,season,heroes){
  const heroUnlock={};for(const [chapter,names] of Object.entries(CHAPTER_HEROES))for(const n of names.split(' '))if(heroes[n])heroUnlock[n]=+chapter;
