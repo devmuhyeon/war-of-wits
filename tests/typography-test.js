@@ -7,7 +7,7 @@
  function assert(ok,msg){count++;if(!ok){errors++;log('FAIL '+msg);}}
  async function runCase(w,h,scale){
   const tag=w+'×'+h+' / '+scale*100+'%';
-  const $frame=$('<iframe>',{title:tag,width:w,height:h,src:'../index.html?v=type-20261230&qa='+Date.now()}).appendTo('#frames');
+  const $frame=$('<iframe>',{title:tag,width:w,height:h,src:'../index.html?v=compact-20261231&qa='+Date.now()}).appendTo('#frames');
   await new Promise((resolve,reject)=>{$frame.one('load',resolve);setTimeout(()=>reject(new Error('frame load timeout')),15000);});
   const frame=$frame[0],doc=frame.contentDocument,win=frame.contentWindow,$d=$(doc);
   try{
@@ -26,17 +26,21 @@
     click('[data-lobby="tab '+tab+'"]');check(tab+' header','.lobby_header');check(tab+' content','.lobby_content');check(tab+' nav','.lobby_nav');
     check(tab+' primary navigation','.lobby_nav_primary');check(tab+' secondary navigation','.lobby_nav_secondary');
     assert(visible('.lobby_nav [aria-current="page"]').length===1,tag+' '+tab+' active menu');
+    assert(visible('.compact_header').children().length===4,tag+' four header items');
+    assert(visible('.wallet').text().includes('옥패'),tag+' jade currency');
+    assert(Math.abs(visible('main')[0].getBoundingClientRect().height-h)<=1,tag+' full viewport height');
     if(tab==='story'){
      assert(visible('.story_beat').length===5,tag+' five story beats');
      assert(visible('.story_beat .stage_node').length===20,tag+' twenty stages');
      check('chapter selector','.chapter_picker');check('story route','.story_route');
     }
+    if(tab==='codex'){assert(visible('.roster_locked').length>0,tag+' locked roster cards');assert(visible('.roster_locked .roster_lock').length===visible('.roster_locked').length,tag+' lock marker');}
     if(tab==='codex'||tab==='entry'||tab==='craft'){check(tab+' hero cards','.lobby_heroes');assert(visible('.roster_portrait .roster_name').length>0,tag+' '+tab+' portrait name');}
    }
    click('[data-lobby="fac 촉"]');click('[data-lobby="detail 조운"]');await delay(50);
    check('hero modal','dialog.hero_panel');check('hero card','.hero_detail');check('hero attributes','.hero_attribute_grid');check('skills','.skill_list');
    assert(font('.hero_name')>=30*scale-.1,tag+' hero name font');
-   assert(font('.skill_preview')>=16*scale-.1,tag+' skill description font');
+   assert(visible('.skill_preview,.skill_type,.skill_cd,.skill_state').length===0,tag+' compact skill tiles');
    assert(font('.hero_stats dd')>=16*scale-.1,tag+' stat font');
    assert(visible('.hero_skill_button').length===4,tag+' skill slots');
    const columns=sel=>win.getComputedStyle(visible(sel)[0]).gridTemplateColumns.trim().split(/\s+/).length;
@@ -44,8 +48,9 @@
    bounded('dialog.hero_panel'); check('hero scrolling content','dialog.hero_panel > #body');
    assert(win.getComputedStyle(visible('dialog.hero_panel > #body')[0]).overflowY==='auto',tag+' hero content scroll');
    const available=visible('.hero_detail')[0].clientWidth/(16*scale);
-   assert(columns('.hero_attribute_grid')===(available<=11?1:available<=23?2:3),tag+' responsive attribute columns');
-   assert(columns('.skill_list')===(available<=11?1:available<=35?2:4),tag+' responsive skill columns');
+   assert(columns('.hero_attribute_grid')===(available<=11?1:available<17?2:3),tag+' responsive attribute columns');
+   assert(columns('.skill_list')===(available<=11?1:available<=17?2:4),tag+' responsive skill columns');
+   if(scale===1){const el=visible('dialog.hero_panel > #body')[0];assert(el.scrollHeight<=el.clientHeight+2,tag+' hero fits one screen '+el.scrollHeight+'/'+el.clientHeight);}
    const target=visible('.hero_skill_button')[0].getBoundingClientRect();
    assert(target.width>=44&&target.height>=48,tag+' skill touch target');
 

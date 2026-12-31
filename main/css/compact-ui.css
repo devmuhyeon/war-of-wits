@@ -1,0 +1,66 @@
+/* Compact lobby and hero detail. Keep safe-area pixels painted by the game. */
+html,body{height:100%;height:100dvh;min-height:0;background:#11181e}
+main{height:100vh;height:100dvh;min-height:0;background:#11181e}
+#lobby{min-height:0}
+.lobby_header.compact_header{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.15fr) 48px;align-items:center;gap:6px;padding:4px 8px;min-height:56px}
+.compact_header h1{font-size:var(--fs-card);line-height:1.12;letter-spacing:-.045em;margin:0;width:auto;overflow-wrap:anywhere}
+.compact_header button{min-height:48px;min-width:0;padding:4px;background:linear-gradient(#30383c,#1b2229);border:1px solid #856d48;border-radius:3px}
+.compact_header .profile_button{display:flex;align-items:center;justify-content:center;gap:4px}
+.profile_name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-label)}
+.profile_mark{display:block;position:relative;flex:0 0 15px;height:18px}
+.profile_mark:before,.profile_mark:after{content:"";position:absolute;background:#d7c39a;left:50%;transform:translateX(-50%)}
+.profile_mark:before{width:8px;height:8px;border-radius:50%;top:0}
+.profile_mark:after{width:15px;height:8px;border-radius:8px 8px 2px 2px;bottom:0}
+.compact_header .wallet{display:grid;grid-template-columns:14px minmax(0,1fr);gap:0 4px;align-items:center;text-align:left;min-height:48px;padding:3px 5px;margin:0}
+.compact_header .wallet small{font-size:var(--fs-caption);line-height:1.1}
+.compact_header .wallet strong{grid-column:2;font-size:var(--fs-body);line-height:1.25;overflow-wrap:anywhere}
+.jade_token{grid-row:1/3;display:block;width:13px;height:20px;border:1px solid #cfe8bc;border-radius:3px;background:linear-gradient(120deg,#c3e2ae,#457a60);box-shadow:inset 0 0 0 2px #567e63}
+.compact_header .settings_button{display:grid;place-items:center;font-size:var(--fs-dialog);line-height:1;padding:0}
+@media(min-width:600px){.lobby_header.compact_header{grid-template-columns:minmax(0,1fr) minmax(0,11rem) minmax(0,9rem) 48px;padding-inline:16px;gap:10px}}
+/* The lock is a state, not a disabled button: users can still inspect its details. */
+.lobby_hero.roster_locked{--rarity:#81888d;--rarity-ink:#32373b}
+.roster_locked .roster_portrait img{filter:grayscale(1) brightness(.48)}
+.roster_locked .roster_portrait:after{background:linear-gradient(0deg,#11171ffa 0%,#151a208c 60%,#10151a33 100%)}
+.roster_locked .roster_grade,.roster_locked .roster_faction{background:#33393d;color:#e2e4e5;border-color:#a5a9ac}
+.roster_locked .roster_meta,.roster_locked .roster_name{color:#e0e1e2}
+.roster_lock{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:33px;height:28px;border:1px solid #e1e3e4;border-radius:4px;background:#252b31df;box-shadow:0 2px 8px #000b}
+.roster_lock:before{content:"";position:absolute;left:7px;right:7px;top:-14px;height:16px;border:3px solid #d5d8db;border-bottom:0;border-radius:12px 12px 0 0}
+.roster_lock:after{content:"";position:absolute;left:50%;top:8px;width:5px;height:11px;transform:translateX(-50%);border-radius:4px;background:#d5d8db}
+/* Compact hero summary: the full skill explanation is in the nested dialog. */
+#body .hero_detail .skill_list{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#body .hero_detail .hero_skill_button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:5px 2px;gap:4px;min-height:48px}
+#body .hero_detail .skill_label{align-items:center;gap:3px;width:100%}
+#body .hero_detail .skill_art{width:min(100%,56px)}
+#body .hero_detail .hero_skill_button strong{min-height:0;font-size:var(--fs-body);line-height:1.2;display:block}
+#body .hero_detail .skill_slot{font-size:var(--fs-caption);padding:2px 4px}
+#body .hero_detail .hero_skill_button .skill_slot{white-space:nowrap}
+#body .hero_detail .hero_skills{padding:7px 5px}
+#body .hero_detail .hero_attributes{padding:8px}
+#body .hero_detail .hero_actions .hero_back{min-height:48px}
+/* Fit standard-size mobile cards without scrolling. At enlarged text or in
+   unusually short viewports, allow scroll rather than clip or shrink text. */
+@container (min-width:17rem){
+ #body .hero_detail .hero_heroart{display:grid;aspect-ratio:2.52;min-height:138px;padding-top:0}
+ #body .hero_detail .hero_identity{width:auto;min-width:0;gap:3px;padding:5px 6px;background:transparent}
+ #body .hero_detail .hero_role{margin:0;padding:3px 5px}
+ #body .hero_detail .hero_attribute_grid{grid-template-columns:minmax(0,.72fr) minmax(0,1.25fr) minmax(0,1.03fr);gap:5px}
+ #body .hero_detail .hero_radar{grid-column:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+ #body .hero_detail .hero_radar_plot{width:min(100%,56px)}
+ #body .hero_detail .hero_radar_values{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+ #body .hero_detail .hero_radar_values>div{flex-direction:column;gap:0;line-height:1.1;padding:1px 0}
+ #body .hero_detail .hero_stats>div{min-height:23px;padding:1px 0;gap:2px;flex-wrap:nowrap}
+ #body .hero_detail .hero_stats dt{font-size:var(--fs-caption)}
+ #body .hero_detail .hero_minor{margin:3px 0 0;padding-top:3px;line-height:1.2}
+ #body .hero_detail .hero_mini img{width:min(100%,100px)}
+}
+@container (max-width:17rem){
+ #body .hero_detail .skill_list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #body .hero_detail .hero_skill_button .skill_slot{white-space:normal}
+}
+@container (max-width:11rem){
+ #body .hero_detail .skill_list{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:650px){
+ #body .hero_detail .hero_heroart{aspect-ratio:auto}
+ #body .hero_detail .skill_art{width:min(100%,45px)}
+}
