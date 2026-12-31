@@ -42,7 +42,7 @@ dialog.hero_panel #body{padding:8px;background:linear-gradient(145deg,#202326,#0
 #body .skill_card{min-width:0;display:flex;background:linear-gradient(180deg,#292b2b,#13171a);border:1px solid #766343}
 #body .hero_skill_button{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;min-width:0;min-height:44px;margin:0;padding:5px 3px 7px;border:0;border-radius:0;background:transparent;color:#efede4;font-size:var(--fs-body);text-align:center;box-shadow:none;word-break:keep-all}
 #body .hero_skill_button:hover{background:#ffffff0b}
-#body .hero_skill_button:focus-visible,#body .hero_back:focus-visible,#hero_skill_close:focus-visible{outline:2px solid #ffdb86;outline-offset:-2px}
+#body .hero_skill_button:focus-visible,#body .hero_back:focus-visible,#hero_skill_close:focus-visible{outline:3px dotted #fff689;outline-offset:-3px}
 #body .skill_slot{font-size:var(--fs-caption);font-weight:750;color:#e3c38a}
 #body .skill_art{display:block;width:100%;max-width:78px;aspect-ratio:1;padding:3px;background:linear-gradient(135deg,#c1a572 0%,#45423b 18%,#b09b73 49%,#423b30 80%,#8d7246);clip-path:polygon(8% 0,92% 0,100% 8%,100% 92%,92% 100%,8% 100%,0 92%,0 8%)}
 #body .skill_icon{display:block;width:100%;height:100%;object-fit:cover;border:1px solid #171a1a;background:#1b2027}
