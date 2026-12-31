@@ -11,10 +11,10 @@ main{height:100vh;height:100dvh;min-height:0;background:#11181e}
 .profile_mark:before,.profile_mark:after{content:"";position:absolute;background:#d7c39a;left:50%;transform:translateX(-50%)}
 .profile_mark:before{width:8px;height:8px;border-radius:50%;top:0}
 .profile_mark:after{width:15px;height:8px;border-radius:8px 8px 2px 2px;bottom:0}
-.compact_header .wallet{display:grid;grid-template-columns:14px minmax(0,1fr);gap:0 4px;align-items:center;text-align:left;min-height:48px;padding:3px 5px;margin:0}
+.compact_header .wallet{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 6px;align-items:center;text-align:left;min-height:48px;padding:3px 5px;margin:0}
 .compact_header .wallet small{font-size:var(--fs-caption);line-height:1.1}
 .compact_header .wallet strong{grid-column:2;font-size:var(--fs-body);line-height:1.25;overflow-wrap:anywhere}
-.jade_token{grid-row:1/3;display:block;width:13px;height:20px;border:1px solid #cfe8bc;border-radius:3px;background:linear-gradient(120deg,#c3e2ae,#457a60);box-shadow:inset 0 0 0 2px #567e63}
+.jade_token{grid-row:1/3;display:block;width:24px;height:auto;max-height:36px;object-fit:contain;align-self:center}
 .compact_header .settings_button{display:grid;place-items:center;font-size:var(--fs-dialog);line-height:1;padding:0}
 @media(min-width:600px){.lobby_header.compact_header{grid-template-columns:minmax(0,1fr) minmax(0,11rem) minmax(0,9rem) 48px;padding-inline:16px;gap:10px}}
 /* The lock is a state, not a disabled button: users can still inspect its details. */
