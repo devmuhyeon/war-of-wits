@@ -1,6 +1,6 @@
 // Campaign presentation: chronological story beats with four stages per beat.
 const CAMPAIGN=(()=>{
- function render(chapter,{lb,icon,cleared}){
+ function render(chapter,{lb,icon,cleared,jadeAmount}){
   const list=PROG.stages,group=list.filter(st=>st.chapterIndex===chapter);
   const total=list.filter(st=>cleared[st.id]).length,done=group.filter(st=>cleared[st.id]).length;
   const first=group[0],last=group[group.length-1],next=group.find(st=>!cleared[st.id]&&STORY.isUnlocked(list,st.index,cleared))||null,maxCh=list[list.length-1].chapterIndex;
@@ -8,7 +8,7 @@ const CAMPAIGN=(()=>{
   const options=EPISODES.map((e,i)=>'<option value="'+i+'" '+(i===chapter?'selected':'')+'>제 '+(i+1)+'장 · '+e[0]+(STORY.isUnlocked(list,i*20,cleared)?'':' (잠김)')+'</option>').join('');
   const stageNode=st=>{
    const i=st.index,isDone=!!cleared[st.id],open=STORY.isUnlocked(list,i,cleared),label=isDone?'완료':open?'도전':'잠김';
-   return '<li>'+lb('stage '+i,'<span class="stage_node_top"><span class="stage_number">'+STORY.stageCode(st)+'</span><span class="stage_state">'+label+'</span></span><span class="stage_emblem">'+icon(st.n||st.enemyUnits[0]||'징집병',64)+'</span><strong>'+st.title.split(' · ')[1]+'</strong>'+(st.n?'<span class="stage_opponent">상대 '+st.n+'</span>':'')+(st.unlocks?'<span class="stage_unlock">해금: '+st.unlocks+'</span>':'')+'<span class="stage_reward">옥패 '+st.reward+(st.rewardCard?' · 명함':'')+'</span>','stage_node '+(isDone?'is_clear':open?'is_open':'is_locked')+(st.number===20?' is_final':''),'aria-label="'+STORY.stageCode(st)+' '+st.title+', '+label+(st.unlocks?', 해금: '+st.unlocks:'')+'" '+(open?'':'disabled'))+'</li>';
+   return '<li>'+lb('stage '+i,'<span class="stage_node_top"><span class="stage_number">'+STORY.stageCode(st)+'</span><span class="stage_state">'+label+'</span></span><span class="stage_emblem">'+icon(st.n||st.enemyUnits[0]||'징집병',64)+'</span><strong>'+st.title.split(' · ')[1]+'</strong>'+(st.n?'<span class="stage_opponent">상대 '+st.n+'</span>':'')+(st.unlocks?'<span class="stage_unlock">해금: '+st.unlocks+'</span>':'')+'<span class="stage_reward">'+jadeAmount(st.reward)+(st.rewardCard?' · 명함':'')+'</span>','stage_node '+(isDone?'is_clear':open?'is_open':'is_locked')+(st.number===20?' is_final':''),'aria-label="'+STORY.stageCode(st)+' '+st.title+', '+label+(st.unlocks?', 해금: '+st.unlocks:'')+', 첫 승리 보상 옥패 '+st.reward+(st.rewardCard?', '+st.rewardCard+' 명함 1장':'')+'" '+(open?'':'disabled'))+'</li>';
   };
   const beats=Array.from({length:Math.ceil(group.length/4)},(_,i)=>{
    const stages=group.slice(i*4,i*4+4),completed=stages.filter(st=>cleared[st.id]).length;
