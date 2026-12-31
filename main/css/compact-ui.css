@@ -75,4 +75,9 @@ main{height:100vh;height:100dvh;min-height:0;background:#11181e}
 .compact_header .wallet{grid-area:wallet;justify-self:end;width:100%;max-width:160px;min-height:44px;padding:3px 8px}
 .login_title h1{display:flex;justify-content:center;margin:0 auto 12px;max-width:340px;width:100%}
 .login_title .game_logo{width:100%;height:auto}
-@media(min-width:600px){.lobby_header.compact_header{padding-inline:16px}}
+@media(min-width:600px){
+ .lobby_header.compact_header{grid-template-columns:minmax(0,1fr) minmax(0,11rem) minmax(0,9rem) 48px;grid-template-areas:"logo profile wallet settings";padding:4px 16px;gap:10px;min-height:56px}
+ .lobby_header.compact_header .lobby_logo{max-width:150px}
+ .compact_header .profile_button{justify-content:center;max-width:none;min-height:48px}
+ .compact_header .wallet{max-width:none;min-height:48px;padding:3px 5px}
+}

@@ -488,9 +488,20 @@ const $lobby=$('#lobby'),$battle=$('#battleHeader,#field,#strip,nav');
 const LP=PROG.state;
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const lb=(cmd,content,cls='',attrs='')=>'<button type="button" data-lobby="'+cmd+'" class="'+cls+'" '+attrs+'>'+content+'</button>';
+const lobbyDesktopMedia=window.matchMedia('(min-width:600px)');
+function syncLobbyHeaderOrder(){
+ const $header=$lobby.find('.compact_header'),$setting=$header.children('.settings_button');
+ if(!$setting.length)return;
+ const desktop=lobbyDesktopMedia.matches,$logo=$header.children('.lobby_logo');
+ if(desktop?$setting.is(':last-child'):$setting.prev().is($logo))return;
+ const focused=document.activeElement===$setting[0];
+ if(desktop)$setting.appendTo($header);else $setting.insertAfter($logo);
+ if(focused)$setting[0].focus({preventScroll:true});
+}
+$(lobbyDesktopMedia).on('change.lobbyHeader',syncLobbyHeaderOrder);
 function lobbyPage(tab=lobbyTab){
  lobbyTab=tab;
- let html='<div class="lobby_header compact_header"><h1 class="lobby_logo"><img class="game_logo" src="image/logo/war-of-wits-logo-dark.svg" alt="삼국지 군략쟁패" width="596" height="185"></h1>'+lb('settings','<span aria-hidden="true">⚙︎</span>','settings_button','aria-label="설정"')+lb('profile','<span class="profile_mark" aria-hidden="true"></span><span class="profile_name">'+esc(AUTH.prefs().name)+'</span>','profile_button','aria-label="군주 프로필 · '+esc(AUTH.prefs().name)+'"')+'<div class="wallet"><span class="jade_token" aria-hidden="true"></span><small>옥패</small><strong>'+LP.gems.toLocaleString('ko-KR')+'</strong></div>'+'</div>';
+ let html='<div class="lobby_header compact_header"><h1 class="lobby_logo"><img class="game_logo" src="image/logo/war-of-wits-logo-dark.svg" alt="삼국지 군략쟁패" width="596" height="185"></h1>'+lb('profile','<span class="profile_mark" aria-hidden="true"></span><span class="profile_name">'+esc(AUTH.prefs().name)+'</span>','profile_button','aria-label="군주 프로필 · '+esc(AUTH.prefs().name)+'"')+'<div class="wallet"><span class="jade_token" aria-hidden="true"></span><small>옥패</small><strong>'+LP.gems.toLocaleString('ko-KR')+'</strong></div>'+lb('settings','<span aria-hidden="true">⚙︎</span>','settings_button','aria-label="설정"')+'</div>';
  const primaryTabs=[['story','스토리','zone'],['entry','엔트리','rally'],['draw','장수뽑기','magic'],['codex','도감','pass']];
  const secondaryTabs=[['pvp','PvP','hit'],['rank','랭킹전','guard'],['craft','불후 조합','buff']];
  const navItem=([k,n,art])=>lb('tab '+k,'<img class="lobby_nav_icon" src="image/skill/'+art+'.png" alt=""><span>'+n+'</span>','', 'aria-current="'+(tab===k?'page':'false')+'"');
@@ -511,6 +522,7 @@ function lobbyPage(tab=lobbyTab){
  }
  html+='</div><div class="lobby_nav" role="navigation" aria-label="로비 메뉴"><div class="lobby_nav_secondary">'+secondaryTabs.map(navItem).join('')+'</div><div class="lobby_nav_primary">'+primaryTabs.map(navItem).join('')+'</div></div>';
  $lobby.html(html);
+ syncLobbyHeaderOrder();
 }
 function openLobby(){$('#login').prop('hidden',true);mode='lobby';go=false;stage=null;$('#battle_stage').prop('hidden',true);close();$battle.hide();$lobby.show().removeAttr('inert');lobbyPage();$lobby.find('h1').attr('tabindex','-1').trigger('focus');if(!LP.tutorial)showTutorial(0);}
 function showLogin(){
