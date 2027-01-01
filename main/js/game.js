@@ -58,9 +58,15 @@ const terrainNames={plain:'평지',hill:'언덕',rock:'암석',desert:'사막',s
 function hex(t,fill,stroke='#273e36'){C.beginPath();for(let k=0;k<6;k++){let a=(k*60-90)*Math.PI/180,x=t.x+Math.cos(a)*HEX.R,y=t.y+Math.sin(a)*HEX.R;k?C.lineTo(x,y):C.moveTo(x,y)}C.closePath();C.fillStyle=fill;C.fill();C.strokeStyle=stroke;C.lineWidth=1;C.stroke()}
 function terrain(){
  land.width=800;land.height=Math.ceil(L);C=land.getContext('2d');C.translate(208,0);rect(-208,0,800,L,'#20352f');
- for(let t of fieldEngine.tiles){let r=HEX.region(t.r),c=r==='building'?'#9b8356':r==='spawn'?'#536a65':terrainColors[t.base];hex(t,c);if(r==='combat'&&t.base!=='plain')label(terrainNames[t.base],t.x,t.y+4,'#fff6d8',10)}
+ for(const t of fieldEngine.tiles){
+  Diorama.tile(C,{...t,bridge:0,trench:false},season,HEX.region(t.r))
+ }
 }
-function tileOverlay(t){if(t.bridge){hex(t,'#9c7845');for(let k=-12;k<=12;k+=6)line(t.x-16,t.y+k,t.x+16,t.y+k,'#523923',2);label('부교',t.x,t.y+4)}if(t.trench){hex(t,t.flood?'#4384a0':'#554438');label(t.flood?'범람':'참호',t.x,t.y+4)}if(t.fire>time){hex(t,'#e0522599','#f5a044');label('화염',t.x,t.y+4,'#fff4c2',10)}if(t.apple){oval(t.x+10,t.y-10,4,4,'#e33c38');}}
+function tileOverlay(t){
+ if(t.bridge||t.trench||t.base==='swamp')Diorama.tile(C,t,season,HEX.region(t.r));
+ const title=t.bridge?'부교':t.trench?(t.flood?'범람':'참호'):t.base!=='plain'?terrainNames[t.base]:null;
+ if(title&&t.fire<=time)label(title,t.x,t.y+16,'#fff6d8',11);
+ if(t.fire>time){hex(t,'#e0522599','#f5a044');label('화염',t.x,t.y+4,'#fff4c2',10)}if(t.apple){oval(t.x+10,t.y-10,4,4,'#e33c38');}}
 function init(){
  time=0;wave=0;next=0;speed=1;go=false;prepareRemaining=PREP;acc=0;over=false;settled=false;wind=R(8);windNext=270;gold=520;enemyRecoveryGold=0;recoveryTotal=[0,0];market=stop=slots=tickets=seq=0;owner=-1;zones=[];fx=[];unitsOn=[];forts=[];plots=Array(21).fill(null);enemy=Array(21).fill(null);deck=mode==='practice'?'유비 관우 장비 제갈량 조조 주유 맹획 화타'.split(' '):PROG.state.deck.filter(n=>!stage||stage.availableHeroes.includes(n));
  deck=deck.filter(n=>!lordNames.includes(n)&&n!==chosenGuard);
@@ -222,7 +228,7 @@ function troop(a){
  oval(x,y-1,sz*.31,sz*.105,'#25172773');
  if(a.hiddenUntil>time||a.hidden){C.globalAlpha=.4}if(hero){C.strokeStyle=goldColor;C.lineWidth=1.5;C.beginPath();C.ellipse(x,y-1,13,5,0,0,7);C.stroke()}
  let sy=y-Math.round(sz*.9);
- C.drawImage(Art.sprite(a.n,a.team,pose),x-Math.round(sz*.46),sy,sz,sz);
+ Diorama.actor(C,a,pose,sz);
  let w=hero?21:11,h=hero?2:1.5,top=sy-1,c=colors[a.team];
  if(hero||a.hp<a.h*.6){rect(x-w/2-1,top-1,w+2,h+2,'#1c1a24');rect(x-w/2,top,w*clamp(a.hp/a.h,0,1),h,a.flash>time?'#fff':c);}
  if(a.team)poly(red,x-4,y-2,x+4,y-2,x,y+2);else rect(x-4,y-1,8,2,blue);
@@ -241,9 +247,9 @@ function names(list){
 function draw(){
  if(follow){let goal=front()-vh/2;if(Math.abs(cam-goal)>1)pan(cam+clamp(goal-cam,-12,12))}
  C=screen.getContext('2d');C.save();C.scale(screen.width/vw,screen.height/vh);C.imageSmoothingEnabled=false;C.translate(vw/2-cx,-cam);C.drawImage(land,-208,0);
- for(let t of fieldEngine.tiles)if(t.y>=cam-HEX.R&&t.y<=cam+vh+HEX.R){if(t.base==='swamp')hex(t,terrainColors.swamp);tileOverlay(t)}
- for(let j of [0,1])for(let i=0;i<21;i++){let t=HEX.center(HEX.plot(j,i)),u=(j?enemy:plots)[i];if(t.y<cam-60||t.y>cam+vh+60)continue;if(u)house(t.x,t.y+8,u.f,u.t,j);else if(!j)label('＋',t.x,t.y+6,'#fff2c5',18)}
- for(let f of forts){for(let c=0;c<7;c++){let t=HEX.center(HEX.id(HEX.fortRow(f.team),c));rect(t.x-HEX.DX/2,t.y-8,HEX.DX-1,16,f.hp<=0?'#554838':f.n==='돌성벽'?'#8b8e90':'#8c623e')}label(f.n+' '+Math.max(0,Math.ceil(f.hp)),f.x,f.y-14,colors[f.team],12)}
+ for(let t of fieldEngine.tiles)if(t.y>=cam-HEX.R&&t.y<=cam+vh+HEX.R){tileOverlay(t)}
+ for(let j of [0,1])for(let i=0;i<21;i++){let t=HEX.center(HEX.plot(j,i)),u=(j?enemy:plots)[i];if(t.y<cam-60||t.y>cam+vh+60)continue;if(u)Diorama.structure(C,t.x,t.y+10,j,u.t,u.f);else if(!j)label('＋',t.x,t.y+6,'#fff2c5',18)}
+ for(let f of forts){for(let c=0;c<7;c++){let t=HEX.center(HEX.id(HEX.fortRow(f.team),c));f.hp>0?Diorama.structure(C,t.x,t.y+7,f.team,0,0,f.n):rect(t.x-24,t.y,48,4,'#554838')}label(f.n+' '+Math.max(0,Math.ceil(f.hp)),f.x,f.y-14,colors[f.team],12)}
  for(let f of lords){if(f.hp>0)troop(f);label('주군 '+f.n,f.x,f.y-55,colors[f.team],13);rect(f.x-23,f.y+5,46,5,'#352421');rect(f.x-23,f.y+5,46*Math.max(0,f.hp/f.h),5,colors[f.team])}
  for(let z of zones){let radius=(z.k.typ=='fire'?3:4)*scale;oval(z.x,z.y,radius,radius,z.k.typ=='fire'?'#ed641b66':colors[z.team]+'44');C.strokeStyle=colors[z.team];C.beginPath();C.arc(z.x,z.y,radius,0,7);C.stroke()}
  let visible=unitsOn.filter(a=>a.y>cam-10&&a.y<cam+vh+50&&(a.team===0||fieldEngine.visible(0,a))).sort((a,b)=>a.y-b.y);visible.forEach(troop);names(visible);
